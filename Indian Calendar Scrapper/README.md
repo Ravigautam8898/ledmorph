@@ -8,6 +8,7 @@ A Python script to scrape Indian calendar data from [DrikPanchang.com](https://w
 - Extracts event names and dates in DD-MM-YYYY format
 - Supports scraping data for any year (current year by default)
 - Exports data to CSV format
+- Handles network timeouts and invalid dates safely
 - Command-line interface with optional parameters
 
 ## Requirements
@@ -16,7 +17,8 @@ A Python script to scrape Indian calendar data from [DrikPanchang.com](https://w
 - Required Python packages:
   - requests
   - beautifulsoup4
-  - lxml
+
+Note: The scraper uses Python's built-in `html.parser`, so `lxml` is not needed.
 
 ## Installation
 

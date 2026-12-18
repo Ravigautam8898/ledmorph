@@ -44,7 +44,8 @@ function setSaveLoading(loading) {
   if (!btn) return;
   btn.classList.toggle('loading', loading);
   btn.disabled = loading;
-  btn.textContent = '💾 Save Settings';  // CSS spinner handles visual feedback
+  const label = btn.querySelector('.btn-label');
+  if (label) label.textContent = loading ? 'Saving...' : 'Save Settings';
 }
 
 // Load settings from server
@@ -221,7 +222,6 @@ async function loadSettings() {
   document.getElementById('weather_api_key').value = data.weather_api_key || '';
   document.getElementById('weather_latitude').value = data.weather_latitude || 19.039583;
   document.getElementById('weather_longitude').value = data.weather_longitude || 73.185222;
-  document.getElementById('weather_units').value = data.weather_units || 'metric';
   document.getElementById('weather_update_interval').value = data.weather_update_interval || 10;
   updateRangeValue('weather_update_interval', data.weather_update_interval || 10, ' minutes');
   
@@ -274,14 +274,17 @@ function updateFontControls() {
   const sizeSelect = document.getElementById('time_font_size');
   const showSecondsCheckbox = document.getElementById('show_seconds');
 
+  const sizeWrap = sizeSelect ? sizeSelect.closest('.font-size-wrap') : null;
   if (family === 'morphing') {
     morphControls.style.display = 'block';
-    sizeSelect.style.display = 'none';
+    if (sizeWrap) sizeWrap.style.display = 'none';
+    if (sizeSelect) sizeSelect.style.display = 'none';
     showSecondsCheckbox.disabled = true;
     showSecondsCheckbox.checked = true;
   } else {
     morphControls.style.display = 'none';
-    sizeSelect.style.display = '';
+    if (sizeWrap) sizeWrap.style.display = '';
+    if (sizeSelect) sizeSelect.style.display = '';
     showSecondsCheckbox.disabled = false;
   }
 }
@@ -338,7 +341,7 @@ function updateColorUI() {
   const dimField = document.getElementById('notif_dim_field');
   if (dimField) {
     const isDimmed = notifMode && notifMode.value === 'match_time_dimmed';
-    dimField.style.display = isDimmed ? 'block' : 'none';
+    dimField.style.display = isDimmed ? 'flex' : 'none';
   }
 }
 
@@ -499,7 +502,6 @@ async function saveSettings(evt) {
     weather_api_key: document.getElementById('weather_api_key').value,
     weather_latitude: parseFloat(document.getElementById('weather_latitude').value),
     weather_longitude: parseFloat(document.getElementById('weather_longitude').value),
-    weather_units: document.getElementById('weather_units').value,
     weather_update_interval: parseInt(document.getElementById('weather_update_interval').value, 10),
     weather_enabled: document.getElementById('weather_enabled') ? document.getElementById('weather_enabled').checked : false,
     
@@ -544,6 +546,7 @@ async function saveSettings(evt) {
         ? `Settings saved! ${eventCount} event${eventCount !== 1 ? 's' : ''} saved.`
         : 'Settings saved!';
       showToast(msg, 'success', 4000);
+      document.dispatchEvent(new CustomEvent('settings:saved'));
     } else {
       showToast('Failed to save settings. Server returned ' + res.status, 'error', 6000);
     }
@@ -561,6 +564,7 @@ async function resetDefaults() {
   if (res.ok) {
     document.getElementById('status').textContent = 'Defaults restored!';
     await loadSettings();
+    document.dispatchEvent(new CustomEvent('settings:saved'));
   } else {
     document.getElementById('status').textContent = 'Failed to restore defaults.';
   }
@@ -620,6 +624,7 @@ function hideWelcomeScreen() {
     setTimeout(() => {
       welcomeScreen.style.display = 'none';
       mainContent.style.display = 'block';
+      document.dispatchEvent(new CustomEvent('app:ready'));
     }, 500);
   }
 }
@@ -634,7 +639,7 @@ function updateWeatherServiceUI() {
   // Provider settings are ALWAYS visible so users can configure the API key
   // before enabling weather display. Only the smart-weather duration is hidden
   // when weather display is off.
-  smartWeatherDurationField.style.display = weatherEnabled ? 'block' : 'none';
+  smartWeatherDurationField.style.display = weatherEnabled ? 'flex' : 'none';
   
   // Show/hide OpenWeatherMap-specific settings based on selected service
   if (service === 'openweathermap') {

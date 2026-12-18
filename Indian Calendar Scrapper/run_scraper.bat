@@ -19,7 +19,7 @@ if errorlevel 1 (
     pip install -r requirements.txt
     if errorlevel 1 (
         echo Failed to install required packages.
-        echo Please install them manually: pip install requests beautifulsoup4 lxml
+        echo Please install them manually: pip install requests beautifulsoup4
         pause
         exit /b 1
     )

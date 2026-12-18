@@ -21,7 +21,7 @@ if [ $? -ne 0 ]; then
     pip3 install -r requirements.txt
     if [ $? -ne 0 ]; then
         echo "Failed to install required packages."
-        echo "Please install them manually: pip3 install requests beautifulsoup4 lxml"
+        echo "Please install them manually: pip3 install requests beautifulsoup4"
         exit 1
     fi
 fi

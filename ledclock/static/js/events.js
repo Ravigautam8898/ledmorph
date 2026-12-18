@@ -5,6 +5,13 @@
 let regularEventsData = {}; // { "24-12": ["Christmas", "Holiday"] }
 let specialEventsData = {}; // { "24-12": [{ type: "birthday", name: "John" }, { type: "anniversary", name: "Jane and Bob" }] }
 
+// Escape text before inserting it into generated HTML
+function escapeEventHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text == null ? '' : String(text);
+  return div.innerHTML;
+}
+
 // Date validation function
 function validateEventDate(dateStr) {
   dateStr = dateStr.trim();
@@ -88,20 +95,20 @@ function addRegularEvent() {
   
   if (!dateStr) {
     statusEl.textContent = '❌ Please enter a date';
-    statusEl.style.color = '#ff5050';
+    statusEl.style.color = '#fb7185';
     return;
   }
   
   if (!name) {
     statusEl.textContent = '❌ Please enter an event name';
-    statusEl.style.color = '#ff5050';
+    statusEl.style.color = '#fb7185';
     return;
   }
   
   const validation = validateEventDate(dateStr);
   if (!validation.valid) {
     statusEl.textContent = `❌ ${validation.error}`;
-    statusEl.style.color = '#ff5050';
+    statusEl.style.color = '#fb7185';
     return;
   }
   
@@ -113,7 +120,7 @@ function addRegularEvent() {
   // Check if this exact event already exists
   if (regularEventsData[validation.formatted].includes(name)) {
     statusEl.textContent = `⚠️ This event already exists for ${validation.formatted}`;
-    statusEl.style.color = '#ffaa00';
+    statusEl.style.color = '#fbbf24';
     return;
   }
   
@@ -124,7 +131,7 @@ function addRegularEvent() {
   nameInput.value = '';
   
   statusEl.textContent = `✅ Event added: ${name} on ${validation.formatted}`;
-  statusEl.style.color = '#00ff64';
+  statusEl.style.color = '#34d399';
   
   renderRegularEventList();
   updateCSVFromEvents();
@@ -145,26 +152,26 @@ function addSpecialEvent() {
   
   if (!dateStr) {
     statusEl.textContent = '❌ Please enter a date';
-    statusEl.style.color = '#ff5050';
+    statusEl.style.color = '#fb7185';
     return;
   }
   
   if (!name) {
     statusEl.textContent = '❌ Please enter a name';
-    statusEl.style.color = '#ff5050';
+    statusEl.style.color = '#fb7185';
     return;
   }
   
   const validation = toSpecialDateKey(dateStr);
   if (!validation.valid) {
     statusEl.textContent = `❌ ${validation.error}`;
-    statusEl.style.color = '#ff5050';
+    statusEl.style.color = '#fb7185';
     return;
   }
   
   if (specialEventsData[validation.formatted]) {
     statusEl.textContent = `⚠️ Event already exists for ${formatSpecialDateDisplay(validation.formatted)}`;
-    statusEl.style.color = '#ffaa00';
+    statusEl.style.color = '#fbbf24';
     return;
   }
   
@@ -175,7 +182,7 @@ function addSpecialEvent() {
   
   const typeLabel = type === 'birthday' ? 'Birthday' : 'Anniversary';
   statusEl.textContent = `✅ ${typeLabel} added for ${name} on ${formatSpecialDateDisplay(validation.formatted)}`;
-  statusEl.style.color = '#00ff64';
+  statusEl.style.color = '#34d399';
   
   renderSpecialEventList();
   updateCSVFromEvents();
@@ -205,7 +212,7 @@ function deleteRegularEvent(date, index) {
     const statusEl = document.getElementById('regular_event_status');
     if (statusEl) {
       statusEl.textContent = '✅ Event deleted';
-      statusEl.style.color = '#00ff64';
+      statusEl.style.color = '#34d399';
       setTimeout(() => { statusEl.textContent = ''; }, 3000);
     }
   }
@@ -304,28 +311,21 @@ const monthNames = [
 // Render regular event list with year tabs and monthly grouping
 function renderRegularEventList() {
   const listEl = document.getElementById('regular_event_list');
+  if (!listEl) return;
   const groupedEvents = groupDatesByYearAndMonth();
-  
+
   if (Object.keys(groupedEvents).length === 0) {
-    listEl.innerHTML = '<p style="color: var(--text); padding: 1rem; text-align: center;">No regular events added yet.</p>';
+    listEl.innerHTML = '<p class="empty-state">No regular events added yet.</p>';
     return;
   }
-  
-  // Sort years (newest first)
+
   const sortedYears = Object.keys(groupedEvents).sort((a, b) => parseInt(b) - parseInt(a));
-  
-  let html = '<div style="display: flex; flex-direction: column; gap: 1rem;">';
-  
-  // Year tabs navigation
-  html += `
-    <div style="background: rgba(0,0,0,0.1); border-radius: 8px; padding: 1rem;">
-      <h3 style="margin: 0 0 1rem 0; color: #64c8ff;">📅 Year Navigation</h3>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-  `;
-  
+  let html = '<div class="event-browser">';
+
+  // Year tabs
+  html += '<div class="year-tabs" role="tablist" aria-label="Event years">';
   sortedYears.forEach(year => {
     const yearEvents = groupedEvents[year];
-    // Count total events for this year
     let yearEventsCount = 0;
     Object.keys(yearEvents).forEach(monthIndex => {
       yearEvents[monthIndex].forEach(({ events }) => {
@@ -333,84 +333,62 @@ function renderRegularEventList() {
       });
     });
     html += `
-      <button type="button" onclick="toggleYearTab('${year}')" style="padding: 0.5rem 1rem; background: rgba(100,150,255,0.2); border: 1px solid rgba(100,150,255,0.5); border-radius: 6px; color: #64c8ff; cursor: pointer; font-weight: 600;">
-        ${year} <span style="font-size: 0.8em; color: #999;">(${yearEventsCount} events)</span>
+      <button type="button" class="year-tab" data-year="${year}" onclick="toggleYearTab('${year}')">
+        ${year} <span>${yearEventsCount}</span>
       </button>
     `;
   });
-  
-  html += `
-      </div>
-    </div>
-  `;
-  
-  // Year content sections
+  html += '</div>';
+
+  // One panel per year; CSS shows only the active year
   sortedYears.forEach(year => {
     const yearEvents = groupedEvents[year];
     if (Object.keys(yearEvents).length === 0) return;
-    
-    // Year section
-    html += `
-      <div id="year-${year}-section" style="background: rgba(0,0,0,0.1); border-radius: 8px; padding: 1rem; margin-bottom: 0.5rem;">
-        <h3 style="margin: 0 0 1rem 0; color: #64c8ff; display: flex; justify-content: space-between; align-items: center;">
-          <span>📅 ${year}</span>
-          <button type="button" onclick="toggleYearTab('${year}')" style="padding: 0.25rem 0.5rem; background: rgba(255,100,100,0.2); border: 1px solid rgba(255,100,100,0.5); border-radius: 4px; color: #ff6464; cursor: pointer;">
-            🗙 Hide
-          </button>
-        </h3>
-        <div id="year-${year}-content" style="display: block;">
-    `;
-    
-    // Sort months (January to December)
+
+    html += `<div id="year-${year}-section" class="year-section" data-year-panel="${year}">`;
+
     const sortedMonths = Object.keys(yearEvents).sort((a, b) => parseInt(a) - parseInt(b));
-    
     sortedMonths.forEach(monthIndex => {
       const monthEvents = yearEvents[monthIndex];
       if (monthEvents.length === 0) return;
-      
       const monthName = monthNames[parseInt(monthIndex)];
-      
-      // Month header
+
       html += `
-        <div style="background: rgba(255,255,255,0.05); border-radius: 6px; padding: 0.75rem; margin-bottom: 0.5rem;">
-          <h4 style="margin: 0 0 0.5rem 0; color: #4da6ff; font-size: 1.1rem;">${monthName} ${year}</h4>
-          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <div class="event-month">
+          <h4 class="event-month-title">${monthName} ${year}</h4>
+          <div class="event-rows">
       `;
-      
-      // Events for this month
+
       monthEvents.forEach(({ date, events }) => {
         events.forEach((name, index) => {
           html += `
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: rgba(100,200,255,0.1); border-radius: 4px; border-left: 3px solid #64c8ff;">
-              <div>
-                <strong style="color: #64c8ff;">${date}</strong>
-                <span style="color: var(--text); margin-left: 1rem;">${name}</span>
+            <div class="event-row">
+              <div class="event-row-main">
+                <span class="event-date-chip">${escapeEventHtml(date)}</span>
+                <span class="event-name">${escapeEventHtml(name)}</span>
               </div>
-              <div style="display: flex; gap: 0.5rem;">
-                <button type="button" onclick="editRegularEvent('${date}', ${index})" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background: rgba(100,150,255,0.2); border: 1px solid rgba(100,150,255,0.5);">✏️</button>
-                <button type="button" onclick="deleteRegularEvent('${date}', ${index})" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background: rgba(255,100,100,0.2); border: 1px solid rgba(255,100,100,0.5);">🗑️</button>
+              <div class="event-row-actions">
+                <button type="button" class="icon-btn" title="Edit event" aria-label="Edit event" onclick="editRegularEvent('${date}', ${index})">
+                  <svg class="icon"><use href="#icon-edit"></use></svg>
+                </button>
+                <button type="button" class="icon-btn icon-btn-danger" title="Delete event" aria-label="Delete event" onclick="deleteRegularEvent('${date}', ${index})">
+                  <svg class="icon"><use href="#icon-trash"></use></svg>
+                </button>
               </div>
             </div>
           `;
         });
       });
-      
-      html += `
-          </div>
-        </div>
-      `;
+
+      html += '</div></div>';
     });
-    
-    html += `
-        </div>
-      </div>
-    `;
+
+    html += '</div>';
   });
-  
+
   html += '</div>';
   listEl.innerHTML = html;
-  
-  // Set first year as active by default
+
   if (sortedYears.length > 0) {
     toggleYearTab(sortedYears[0]);
   }
@@ -418,45 +396,47 @@ function renderRegularEventList() {
 
 // Toggle year tab visibility
 function toggleYearTab(year) {
-  // Hide all year sections
-  const allSections = document.querySelectorAll('[id^="year-"][id$="-section"]');
-  allSections.forEach(section => {
-    section.style.display = 'none';
+  const listEl = document.getElementById('regular_event_list');
+  if (!listEl) return;
+  listEl.querySelectorAll('.year-section').forEach(section => {
+    section.style.display = section.dataset.yearPanel === String(year) ? 'block' : 'none';
   });
-  
-  // Show selected year section
-  const selectedSection = document.getElementById(`year-${year}-section`);
-  if (selectedSection) {
-    selectedSection.style.display = 'block';
-  }
+  listEl.querySelectorAll('.year-tab').forEach(button => {
+    button.classList.toggle('active', button.dataset.year === String(year));
+  });
 }
 
 // Render special event list
 function renderSpecialEventList() {
   const listEl = document.getElementById('special_event_list');
+  if (!listEl) return;
   const sortedDates = Object.keys(specialEventsData).sort(sortSpecialDates);
-  
+
   if (sortedDates.length === 0) {
-    listEl.innerHTML = '<p style="color: var(--text); padding: 1rem; text-align: center;">No special events added yet.</p>';
+    listEl.innerHTML = '<p class="empty-state">No special events added yet.</p>';
     return;
   }
-  
-  let html = '<div style="display: flex; flex-direction: column; gap: 0.5rem;">';
+
+  let html = '<div class="event-rows">';
   sortedDates.forEach(date => {
     const event = specialEventsData[date];
-    const icon = event.type === 'birthday' ? '🎂' : '💑';
     const typeLabel = event.type === 'birthday' ? 'Birthday' : 'Anniversary';
-    const color = event.type === 'birthday' ? '#ff64c8' : '#c864ff';
-    
+    const typeClass = event.type === 'birthday' ? 'event-badge-birthday' : 'event-badge-anniversary';
+
     html += `
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(255,100,200,0.1); border-radius: 6px; border-left: 3px solid ${color};">
-        <div>
-          <strong style="color: ${color};">${formatSpecialDateDisplay(date)}</strong>
-          <span style="color: var(--text); margin-left: 1rem;">${icon} ${typeLabel}: ${event.name}</span>
+      <div class="event-row">
+        <div class="event-row-main">
+          <span class="event-date-chip">${escapeEventHtml(formatSpecialDateDisplay(date))}</span>
+          <span class="event-name">${escapeEventHtml(event.name)}</span>
+          <span class="event-badge ${typeClass}">${typeLabel}</span>
         </div>
-        <div style="display: flex; gap: 0.5rem;">
-          <button type="button" onclick="editSpecialEvent('${date}')" style="padding: 0.25rem 0.75rem; font-size: 0.85rem; background: rgba(100,150,255,0.2); border: 1px solid rgba(100,150,255,0.5);">✏️ Edit</button>
-          <button type="button" onclick="deleteSpecialEvent('${date}')" style="padding: 0.25rem 0.75rem; font-size: 0.85rem; background: rgba(255,100,100,0.2); border: 1px solid rgba(255,100,100,0.5);">🗑️ Delete</button>
+        <div class="event-row-actions">
+          <button type="button" class="icon-btn" title="Edit event" aria-label="Edit event" onclick="editSpecialEvent('${date}')">
+            <svg class="icon"><use href="#icon-edit"></use></svg>
+          </button>
+          <button type="button" class="icon-btn icon-btn-danger" title="Delete event" aria-label="Delete event" onclick="deleteSpecialEvent('${date}')">
+            <svg class="icon"><use href="#icon-trash"></use></svg>
+          </button>
         </div>
       </div>
     `;
@@ -583,7 +563,7 @@ function importFromCSV() {
   
   if (!csvText.trim()) {
     statusEl.textContent = '❌ CSV field is empty';
-    statusEl.style.color = '#ff5050';
+    statusEl.style.color = '#fb7185';
     return;
   }
   
@@ -654,10 +634,10 @@ function importFromCSV() {
   
   if (errors.length > 0) {
     statusEl.innerHTML = `⚠️ Imported ${imported} events with ${errors.length} errors:<br>${errors.slice(0, 5).join('<br>')}${errors.length > 5 ? '<br>...' : ''}`;
-    statusEl.style.color = '#ffaa00';
+    statusEl.style.color = '#fbbf24';
   } else {
     statusEl.textContent = `✅ Successfully imported ${imported} events`;
-    statusEl.style.color = '#00ff64';
+    statusEl.style.color = '#34d399';
   }
   
   renderRegularEventList();
@@ -673,7 +653,7 @@ function exportToCSV() {
   const statusEl = document.getElementById('csv_status');
   const totalEvents = Object.keys(regularEventsData).length + Object.keys(specialEventsData).length;
   statusEl.textContent = `✅ Exported ${totalEvents} events to CSV field`;
-  statusEl.style.color = '#00ff64';
+  statusEl.style.color = '#34d399';
   
   setTimeout(() => { statusEl.textContent = ''; }, 3000);
 }
@@ -735,7 +715,7 @@ async function fetchIndianCalendar() {
         📁 CSV saved as: ${data.csv_file}<br>
         🚫 Skipped ${data.duplicates_skipped} duplicate events
       `;
-      statusText.style.color = '#00ff64';
+      statusText.style.color = '#34d399';
       
       // Refresh the events display
       setTimeout(() => {
@@ -752,7 +732,7 @@ async function fetchIndianCalendar() {
   } catch (error) {
     console.error('Error fetching Indian calendar:', error);
     statusText.innerHTML = `❌ Error: ${error.message || 'Failed to fetch calendar events'}`;
-    statusText.style.color = '#ff5050';
+    statusText.style.color = '#fb7185';
     progressBar.style.display = 'none';
   }
 }
@@ -805,8 +785,8 @@ async function clearIndianEvents() {
     // Update events display
     loadEventsFromCSV(filteredLines.join('\n'));
     
-    statusText.textContent = `✅ Removed ${removedCount} Indian calendar events`;
-    statusText.style.color = '#00ff64';
+    statusText.textContent = `Removed ${removedCount} regular events. Special events were kept.`;
+    statusText.style.color = '#34d399';
     statusContainer.style.display = 'block';
     
     setTimeout(() => { statusContainer.style.display = 'none'; }, 3000);
@@ -814,7 +794,7 @@ async function clearIndianEvents() {
   } catch (error) {
     console.error('Error clearing Indian events:', error);
     statusText.textContent = `❌ Error: ${error.message}`;
-    statusText.style.color = '#ff5050';
+    statusText.style.color = '#fb7185';
     statusContainer.style.display = 'block';
   }
 }

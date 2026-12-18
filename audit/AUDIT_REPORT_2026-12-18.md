@@ -261,7 +261,7 @@ Severity scale: **High** = broken feature or crash/regression, **Medium** = inco
 #### L3. Documentation / data files — ✅ Fixed and deployed
 - Duplicate old reports archived to `audit/archive/`; `docs/AUDIT_REPORT.md` now has a note pointing to this current report.
 - `config.json` on Pi has 72 festival events, all normalized to `YYYY-MM-DD`; no special events currently stored. Transient weather/sensor fields are not persisted (good).
-- `Indian Calendar Scrapper/indian_calendar_events_2026.csv` exists on copy/Pi; check freshness when calendar fetch runs.
+- `Indian Calendar Scrapper/indian_calendar_events_2026.csv` exists on copy/Pi; verified on 2026-12-18 that a live 2026 scrape (104 events) matches the stored CSV and config (72 dates), and a live 2027 scrape returns 104 valid events.
 - `ledclock/secrets/weather_api_keys.txt` and `config.json` contain keys; `.gitignore` excludes `config.json` and `ledclock/secrets/` from the public repo.
 
 ---
@@ -302,6 +302,8 @@ Still to do:
 - [x] Deploy verified on 2026-12-18: service active as root (PID `112867`), `config.json` and `wifi_credentials.json` are `0600`, no I2C errors, API health 200, WiFi scan returns networks.
 - [x] User confirmed the live clock display works.
 - [x] Removed old `/home/pi/LEDCLOCK_FULL_BACKUP.tar.gz`, old `/home/pi/Morphing_Clock` copy, old `/home/pi/venv` (25 MB), and empty `/home/pi/rgb_clock_project`; fresh backup at `D:\LEDCLOCK_backup_2026-12-18.tar.gz`.
+- [x] Verified calendar scraper on 2026-12-18: live 2026 scrape matches stored CSV/config; live 2027 scrape works.
+- [x] Updated scraper README and run scripts to remove the unused `lxml` requirement.
 
 ---
 

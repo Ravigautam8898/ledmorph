@@ -1,1023 +1,1345 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PIXEL Clock Settings</title>
-    <link rel="stylesheet" href="/static/css/styles.css" />
-  </head>
-  <body>
-    <!-- Welcome Screen -->
-    <div id="welcome-screen" class="welcome-screen">
-      <div class="welcome-content">
-        <h2>MORPH PIXEL CLOCK</h2>
-        <p>Loading Settings Page...</p>
-        <div class="loading-animation">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='15' y='15' width='9' height='9' rx='2' fill='%23070a12'/%3E%3Crect x='27.5' y='15' width='9' height='9' rx='2' fill='%23070a12'/%3E%3Crect x='40' y='15' width='9' height='9' rx='2' fill='%23070a12'/%3E%3Crect x='15' y='27.5' width='9' height='9' rx='2' fill='%23070a12'/%3E%3Crect x='27.5' y='27.5' width='9' height='9' rx='2' fill='%23ffffff'/%3E%3Crect x='40' y='27.5' width='9' height='9' rx='2' fill='%23070a12'/%3E%3Crect x='15' y='40' width='9' height='9' rx='2' fill='%23070a12'/%3E%3Crect x='27.5' y='40' width='9' height='9' rx='2' fill='%23070a12'/%3E%3Crect x='40' y='40' width='9' height='9' rx='2' fill='%23070a12'/%3E%3C/svg%3E">
+  <title>MORPH Pixel Clock · Settings</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="settings-page">
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="17" r="4"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18Z"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+    <symbol id="icon-display" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="icon-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M7 3v6h9V3M7 21v-8h10v8"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="icon-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+
+  <div id="welcome-screen" class="welcome-screen">
+    <div class="welcome-content">
+      <div class="brand-mark brand-mark-large" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h2>MORPH</h2>
+      <p>Loading control panel</p>
+      <div class="loading-animation" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
       </div>
     </div>
-    
-    <!-- Toast Notifications Container -->
-    <div id="toast-container"></div>
-    
-    <!-- Page Header -->
-    <div class="page-header">
-      <div class="header-content">
-        <h1 class="header-title">⚙️ MORPH PIXEL CLOCK Settings</h1>
-      </div>
-    </div>
-    
-    <!-- Main Content -->
-    <div id="main-content" class="container" style="display: none;">
-      
-      <!-- Quick Navigation Menu -->
-      <div class="section-nav">
-        <h3>📑 Quick Navigation</h3>
-        <div class="nav-buttons">
-          <button type="button" class="nav-btn" onclick="scrollToSection('time-settings')">⏰ Time</button>
-          <button type="button" class="nav-btn" onclick="scrollToSection('color-settings')">🎨 Colors</button>
-          <button type="button" class="nav-btn" onclick="scrollToSection('date-settings')">📅 Date</button>
-          <button type="button" class="nav-btn" onclick="scrollToSection('weather-settings')">🌤️ Weather</button>
-          <button type="button" class="nav-btn" onclick="scrollToSection('event-settings')">🎉 Events</button>
-          <button type="button" class="nav-btn" onclick="scrollToSection('display-settings')">🖥️ Display</button>
-          <button type="button" class="nav-btn" onclick="scrollToSection('wifi-settings')">📶 WiFi</button>
-        </div>
-      </div>
-      
-      <!-- Settings Load Status -->
-      <div id="settings-load-status" style="text-align:center;padding:1rem;"></div>
-      
-      <form id="settings-form" action="javascript:void(0)" onsubmit="return false;">
-        
-        <!-- Time Settings Section -->
-        <div class="section" id="time-settings">
-          <div class="section-header" onclick="toggleSection(this)">
-            <div class="section-title">⏰ Time Settings</div>
-            <div class="section-toggle">▼</div>
+  </div>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <div id="main-content" style="display: none;">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Settings navigation">
+        <a class="brand" href="#time-settings" aria-label="MORPH Pixel Clock">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">MORPH</span>
+            <span class="brand-sub">Pixel Clock</span>
+          </span>
+        </a>
+
+        <p class="sidebar-label">Settings</p>
+        <nav class="side-nav">
+          <a href="#time-settings" class="nav-link" data-nav-target="time-settings">
+            <svg class="icon"><use href="#icon-clock"></use></svg><span>Clock</span>
+          </a>
+          <a href="#color-settings" class="nav-link" data-nav-target="color-settings">
+            <svg class="icon"><use href="#icon-palette"></use></svg><span>Colors</span>
+          </a>
+          <a href="#weather-settings" class="nav-link" data-nav-target="weather-settings">
+            <svg class="icon"><use href="#icon-cloud"></use></svg><span>Header &amp; Weather</span>
+          </a>
+          <a href="#event-settings" class="nav-link" data-nav-target="event-settings">
+            <svg class="icon"><use href="#icon-calendar"></use></svg><span>Events &amp; Calendar</span>
+          </a>
+          <a href="#display-settings" class="nav-link" data-nav-target="display-settings">
+            <svg class="icon"><use href="#icon-display"></use></svg><span>Display &amp; Power</span>
+          </a>
+          <a href="#wifi-settings" class="nav-link" data-nav-target="wifi-settings">
+            <svg class="icon"><use href="#icon-wifi"></use></svg><span>Network</span>
+          </a>
+          <a href="#system-settings" class="nav-link" data-nav-target="system-settings">
+            <svg class="icon"><use href="#icon-sliders"></use></svg><span>System</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="device-chip">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>
+              <span class="device-name">Live control panel</span>
+              <span class="device-sub">Changes apply after save</span>
+            </span>
           </div>
-          <div class="section-content">
-            <div class="grid">
-              <div class="field">
-                <label>
-                  <input type="checkbox" id="use_24h" />
-                  24-hour format
-                </label>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-mobile-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+            <span class="brand-name">MORPH</span>
+          </div>
+          <div class="topbar-heading">
+            <h1>Settings</h1>
+            <p>Fine-tune the display, colors, network, and calendar.</p>
+          </div>
+          <div class="topbar-actions">
+            <span id="unsaved-indicator" class="unsaved-indicator" hidden>Unsaved changes</span>
+            <button type="button" id="save-settings-btn" class="btn btn-primary btn-save">
+              <svg class="icon"><use href="#icon-save"></use></svg>
+              <span class="btn-label">Save Settings</span>
+            </button>
+          </div>
+        </header>
+
+        <nav class="mobile-nav" aria-label="Settings sections">
+          <a href="#time-settings" class="mobile-nav-link" data-nav-target="time-settings">
+            <svg class="icon"><use href="#icon-clock"></use></svg><span>Clock</span>
+          </a>
+          <a href="#color-settings" class="mobile-nav-link" data-nav-target="color-settings">
+            <svg class="icon"><use href="#icon-palette"></use></svg><span>Colors</span>
+          </a>
+          <a href="#weather-settings" class="mobile-nav-link" data-nav-target="weather-settings">
+            <svg class="icon"><use href="#icon-cloud"></use></svg><span>Weather</span>
+          </a>
+          <a href="#event-settings" class="mobile-nav-link" data-nav-target="event-settings">
+            <svg class="icon"><use href="#icon-calendar"></use></svg><span>Events</span>
+          </a>
+          <a href="#display-settings" class="mobile-nav-link" data-nav-target="display-settings">
+            <svg class="icon"><use href="#icon-display"></use></svg><span>Display</span>
+          </a>
+          <a href="#wifi-settings" class="mobile-nav-link" data-nav-target="wifi-settings">
+            <svg class="icon"><use href="#icon-wifi"></use></svg><span>Network</span>
+          </a>
+          <a href="#system-settings" class="mobile-nav-link" data-nav-target="system-settings">
+            <svg class="icon"><use href="#icon-sliders"></use></svg><span>System</span>
+          </a>
+        </nav>
+
+        <main class="content">
+          <p id="settings-load-status" class="load-status" role="alert"></p>
+
+          <form id="settings-form" novalidate>
+            <!-- CLOCK & SOUND -->
+            <section class="settings-section" id="time-settings">
+              <div class="section-head">
+                <div class="section-icon"><svg class="icon"><use href="#icon-clock"></use></svg></div>
+                <div>
+                  <h2>Clock &amp; Sound</h2>
+                  <p>Time format, typography, date display, and buzzer alerts.</p>
+                </div>
               </div>
-              
-              <div class="field">
-                <label>Time Font</label>
-                <div class="font-family-selector">
-                  <select id="time_font_family" class="family-select">
-                    <option value="morphing">⚡ Morphing</option>
-                    <option value="standard">Standard</option>
-                    <option value="compact">Compact</option>
-                    <option value="bold">Bold</option>
-                    <option value="italic">Italic</option>
-                  </select>
-                  <select id="time_font_size" class="size-select">
-                    <option value="large">Large</option>
-                    <option value="medium">Medium</option>
-                  </select>
-                  <!-- Morphing Animation Controls -->
-                  <div id="morph-controls" style="display: none; margin-top: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;">
-                      <label for="morph_stroke_width" style="font-size: 0.85rem;">Morph Stroke Width</label>
-                      <select id="morph_stroke_width">
-                        <option value="1">Thin (1px)</option>
-                        <option value="2">Medium (2px)</option>
-                        <option value="3">Bold (3px)</option>
+
+              <div class="section-body">
+                <div class="card-grid two-col">
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Time display</h3>
+                      <p>Choose how the main clock looks on the LED matrix.</p>
+                    </div>
+
+                    <div class="field-stack">
+                      <label class="switch-row">
+                        <span class="switch-copy">
+                          <span class="field-title">24-hour clock</span>
+                          <span class="field-desc">Use 24-hour time. Turn off for 12-hour time.</span>
+                        </span>
+                        <span class="switch">
+                          <input type="checkbox" id="use_24h">
+                          <span class="switch-ui" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="switch-row">
+                        <span class="switch-copy">
+                          <span class="field-title">Show seconds</span>
+                          <span class="field-desc">Seconds stay visible with the Morphing font.</span>
+                        </span>
+                        <span class="switch">
+                          <input type="checkbox" id="show_seconds">
+                          <span class="switch-ui" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <div class="field">
+                      <span class="field-label">Time font</span>
+                      <div class="font-selector">
+                        <div class="font-family-wrap">
+                          <label for="time_font_family" class="sr-only">Time font family</label>
+                          <select id="time_font_family" aria-label="Time font family">
+                            <option value="morphing">Morphing</option>
+                            <option value="standard">Standard</option>
+                            <option value="compact">Compact</option>
+                            <option value="bold">Bold</option>
+                            <option value="italic">Italic</option>
+                          </select>
+                        </div>
+                        <div class="font-size-wrap">
+                          <label for="time_font_size" class="sr-only">Time font size</label>
+                          <select id="time_font_size" aria-label="Time font size">
+                            <option value="large">Large</option>
+                            <option value="medium">Medium</option>
+                          </select>
+                        </div>
+                      </div>
+                      <p class="field-hint">Morphing uses animated digits and the controls below.</p>
+                    </div>
+
+                    <div id="morph-controls" class="subpanel" style="display: none;">
+                      <div class="subpanel-title">Morphing animation</div>
+                      <div class="field">
+                        <label for="morph_stroke_width" class="field-label">Stroke width</label>
+                        <select id="morph_stroke_width">
+                          <option value="1">Thin (1 px)</option>
+                          <option value="2">Medium (2 px)</option>
+                          <option value="3">Bold (3 px)</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="morph_speed" class="field-label">Morph speed</label>
+                          <span id="morph_speed-value" class="range-value">Fast</span>
+                        </div>
+                        <input type="range" id="morph_speed" min="1" max="10" value="7">
+                        <p class="field-hint">Lower is slower and smoother; higher is quicker.</p>
+                      </div>
+                      <label class="switch-row">
+                        <span class="switch-copy">
+                          <span class="field-title">Flash on transition</span>
+                          <span class="field-desc">A short bright flash when a digit changes.</span>
+                        </span>
+                        <span class="switch">
+                          <input type="checkbox" id="morph_flash_enabled" checked>
+                          <span class="switch-ui" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Date display</h3>
+                      <p>Control the date line, its font, and its scroll behavior.</p>
+                    </div>
+
+                    <div class="field-stack">
+                      <label class="switch-row">
+                        <span class="switch-copy">
+                          <span class="field-title">Show date</span>
+                          <span class="field-desc">Display the date below the time.</span>
+                        </span>
+                        <span class="switch">
+                          <input type="checkbox" id="show_date" checked>
+                          <span class="switch-ui" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <div class="field">
+                      <label for="date_font" class="field-label">Date font</label>
+                      <select id="date_font">
+                        <option value="7x13">Medium (7x13)</option>
+                        <option value="6x10">Small (6x10)</option>
+                        <option value="5x8">Tiny (5x8)</option>
+                        <option value="4x6">Micro (4x6)</option>
                       </select>
                     </div>
-                    <div style="margin-bottom: 0.5rem;">
-                      <label for="morph_speed" style="font-size: 0.85rem;">Morph Speed</label>
-                      <input type="range" id="morph_speed" min="1" max="10" value="7" />
-                      <span id="morph_speed-value" style="font-size: 0.85rem;">Fast</span>
+
+                    <div class="field">
+                      <label for="date_format" class="field-label">Date format</label>
+                      <select id="date_format">
+                        <option value="%d-%m-%Y">DD-MM-YYYY (18-12-2026)</option>
+                        <option value="%a %d %b %Y">Day DD Mon YYYY (Fri 18 Dec 2026)</option>
+                        <option value="%A %d %B %Y">Day DD Month YYYY (Friday 18 December 2026)</option>
+                        <option value="%d %b %Y">DD Mon YYYY (18 Dec 2026)</option>
+                        <option value="%d %B %Y">DD Month YYYY (18 December 2026)</option>
+                        <option value="%a %d %b %y">Day DD Mon YY (Fri 18 Dec 26)</option>
+                        <option value="%d/%m/%Y">DD/MM/YYYY (18/12/2026)</option>
+                        <option value="%m/%d/%Y">MM/DD/YYYY (12/18/2026)</option>
+                        <option value="%Y-%m-%d">YYYY-MM-DD (2026-12-18)</option>
+                        <option value="%b %d, %Y">Mon DD, YYYY (Dec 18, 2026)</option>
+                        <option value="%B %d, %Y">Month DD, YYYY (December 18, 2026)</option>
+                        <option value="%a, %b %d">Day, Mon DD (Fri, Dec 18)</option>
+                        <option value="%A, %B %d">Day, Month DD (Friday, December 18)</option>
+                      </select>
                     </div>
+
+                    <div class="field">
+                      <label for="date_scroll_direction" class="field-label">Scroll direction</label>
+                      <select id="date_scroll_direction">
+                        <option value="left">Continuous scroll left</option>
+                        <option value="bounce">Bounce back and forth</option>
+                      </select>
+                      <p class="field-hint">Used when the date is wider than the display.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-head panel-head-row">
                     <div>
-                      <label style="font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem;">
-                        <input type="checkbox" id="morph_flash_enabled" checked />
-                        ✨ Morph Flash Effect
+                      <h3>Sound &amp; beeps</h3>
+                      <p>Passive buzzer on GPIO 16 for time alerts.</p>
+                    </div>
+                    <span class="chip"><svg class="icon"><use href="#icon-volume"></use></svg> Buzzer</span>
+                  </div>
+                  <div class="switch-grid">
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Enable beeps</span>
+                        <span class="field-desc">Master switch for all buzzer alerts.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="beep_enabled">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Hourly beep</span>
+                        <span class="field-desc">Short tone at the start of each hour.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="beep_hourly">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Minute beep</span>
+                        <span class="field-desc">Short tone at the start of each minute.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="beep_minute">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Second beep</span>
+                        <span class="field-desc">Short tone every second.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="beep_second">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- COLORS -->
+            <section class="settings-section" id="color-settings">
+              <div class="section-head">
+                <div class="section-icon"><svg class="icon"><use href="#icon-palette"></use></svg></div>
+                <div>
+                  <h2>Colors &amp; Appearance</h2>
+                  <p>Choose color modes for the time, date, and notifications.</p>
+                </div>
+              </div>
+
+              <div class="section-body">
+                <div class="color-grid">
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Time color</h3>
+                      <p>Color of the main clock digits.</p>
+                    </div>
+                    <div class="mode-grid" role="radiogroup" aria-label="Time color mode">
+                      <label class="mode-option">
+                        <input type="radio" name="time_color_mode" value="ambient" id="time_mode_ambient">
+                        <span class="mode-body"><span class="mode-title">Ambient</span><span class="mode-desc">Color changes by hour</span></span>
                       </label>
-                      <p style="font-size: 0.75rem; color: #999; margin: 0.25rem 0 0 0;">Brief white flash at digit transition for visual pop</p>
+                      <label class="mode-option">
+                        <input type="radio" name="time_color_mode" value="rainbow" id="time_mode_rainbow">
+                        <span class="mode-body"><span class="mode-title">Rainbow</span><span class="mode-desc">Moving color across digits</span></span>
+                      </label>
+                      <label class="mode-option">
+                        <input type="radio" name="time_color_mode" value="solid" id="time_mode_solid">
+                        <span class="mode-body"><span class="mode-title">Solid</span><span class="mode-desc">One custom color</span></span>
+                      </label>
+                    </div>
+                    <div class="field" id="time_color_field">
+                      <span class="field-label">Custom color</span>
+                      <div class="color-picker">
+                        <input type="color" id="time_color" value="#ffffff" aria-label="Time color">
+                        <span id="time_color_preview" class="color-preview" style="background: #ffffff; color: #000;">Time</span>
+                      </div>
+                      <p class="field-hint">Used when the Solid mode is selected.</p>
+                    </div>
+                  </div>
+
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Date color</h3>
+                      <p>Color of the date line.</p>
+                    </div>
+                    <div class="mode-grid" role="radiogroup" aria-label="Date color mode">
+                      <label class="mode-option">
+                        <input type="radio" name="date_color_mode" value="match_time" id="date_mode_match">
+                        <span class="mode-body"><span class="mode-title">Match time</span><span class="mode-desc">Follow the time color</span></span>
+                      </label>
+                      <label class="mode-option">
+                        <input type="radio" name="date_color_mode" value="ambient" id="date_mode_ambient">
+                        <span class="mode-body"><span class="mode-title">Ambient</span><span class="mode-desc">Based on the time theme</span></span>
+                      </label>
+                      <label class="mode-option">
+                        <input type="radio" name="date_color_mode" value="rainbow" id="date_mode_rainbow">
+                        <span class="mode-body"><span class="mode-title">Rainbow</span><span class="mode-desc">Color shifts with the hour</span></span>
+                      </label>
+                      <label class="mode-option">
+                        <input type="radio" name="date_color_mode" value="solid" id="date_mode_solid">
+                        <span class="mode-body"><span class="mode-title">Solid</span><span class="mode-desc">One custom color</span></span>
+                      </label>
+                    </div>
+                    <div class="field" id="date_color_field">
+                      <span class="field-label">Custom color</span>
+                      <div class="color-picker">
+                        <input type="color" id="date_color" value="#ffffff" aria-label="Date color">
+                        <span id="date_color_preview" class="color-preview" style="background: #ffffff; color: #000;">Date</span>
+                      </div>
+                      <p class="field-hint">Used when the Solid mode is selected.</p>
+                    </div>
+                  </div>
+
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Notification color</h3>
+                      <p>Color of event messages and status notifications.</p>
+                    </div>
+                    <div class="mode-grid" role="radiogroup" aria-label="Notification color mode">
+                      <label class="mode-option">
+                        <input type="radio" name="notif_color_mode" value="match_time_dimmed" id="notif_mode_dimmed">
+                        <span class="mode-body"><span class="mode-title">Match time</span><span class="mode-desc">Time color, slightly dimmed</span></span>
+                      </label>
+                      <label class="mode-option">
+                        <input type="radio" name="notif_color_mode" value="ambient" id="notif_mode_ambient">
+                        <span class="mode-body"><span class="mode-title">Ambient</span><span class="mode-desc">Follow the time theme</span></span>
+                      </label>
+                      <label class="mode-option">
+                        <input type="radio" name="notif_color_mode" value="rainbow" id="notif_mode_rainbow">
+                        <span class="mode-body"><span class="mode-title">Rainbow</span><span class="mode-desc">Color varies with message</span></span>
+                      </label>
+                      <label class="mode-option">
+                        <input type="radio" name="notif_color_mode" value="solid" id="notif_mode_solid">
+                        <span class="mode-body"><span class="mode-title">Solid</span><span class="mode-desc">One custom color</span></span>
+                      </label>
+                    </div>
+                    <div class="field" id="notif_color_field">
+                      <span class="field-label">Custom color</span>
+                      <div class="color-picker">
+                        <input type="color" id="notif_color" value="#ffffff" aria-label="Notification color">
+                        <span id="notif_color_preview" class="color-preview" style="background: #ffffff; color: #000;">Notification</span>
+                      </div>
+                      <p class="field-hint">Used when the Solid mode is selected.</p>
+                    </div>
+                    <div class="field" id="notif_dim_field">
+                      <div class="field-head">
+                        <label for="notif_dim_percent" class="field-label">Dim relative to time</label>
+                        <span id="notif_dim_percent-value" class="range-value">10%</span>
+                      </div>
+                      <input type="range" id="notif_dim_percent" min="0" max="30" step="1">
+                      <p class="field-hint">Shown only with the "Match time" notification mode.</p>
                     </div>
                   </div>
                 </div>
               </div>
-              
-              <div class="field">
-                <label>
-                  <input type="checkbox" id="show_seconds" />
-                  Show seconds in time display
-                </label>
-              </div>
-              
-              <!-- Time color controls moved to 🎨 Colors & Appearance section below -->
-            </div>
-            
-            <!-- Beep Settings Subsection -->
-            <div class="subsection">
-              <h3>🔔 Beep Settings</h3>
-              <p style="margin-bottom: 1rem;">Configure passive buzzer beeps for time notifications (GPIO 16)</p>
-              <div class="grid-2">
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="beep_enabled" />
-                    Enable Beeps
-                  </label>
-                  <p>Master switch for all beep notifications</p>
-                </div>
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="beep_hourly" />
-                    Beep Every Hour
-                  </label>
-                  <p>High-pitched beep (2000Hz, 200ms)</p>
-                </div>
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="beep_minute" />
-                    Beep Every Minute
-                  </label>
-                  <p>Medium-pitched beep (1000Hz, 100ms)</p>
-                </div>
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="beep_second" />
-                    Beep Every Second
-                  </label>
-                  <p>Low-pitched beep (500Hz, 50ms)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Date Settings Section -->
-        <div class="section" id="date-settings">
-          <div class="section-header" onclick="toggleSection(this)">
-            <div class="section-title">📅 Date Settings</div>
-            <div class="section-toggle">▼</div>
-          </div>
-          <div class="section-content">
-            <div class="grid">
-              <div class="field">
-                <label>
-                  <input type="checkbox" id="show_date" checked />
-                  Show Date Display
-                </label>
-                <p>Toggle to show/hide the date below the time</p>
-              </div>
-              
-              <div class="field">
-                <label for="date_font">Date Font</label>
-                <select id="date_font">
-                  <option value="7x13">Medium (7x13)</option>
-                  <option value="6x10">Small (6x10)</option>
-                  <option value="5x8">Tiny (5x8)</option>
-                  <option value="4x6">Micro (4x6)</option>
-                </select>
-              </div>
-              
-              <div class="field">
-                <label for="date_format">Date Format</label>
-                <select id="date_format">
-                  <option value="%d-%m-%Y">DD-MM-YYYY (18-12-2024)</option>
-                  <option value="%a %d %b %Y">Day DD Mon YYYY (Wed 18 Dec 2024)</option>
-                  <option value="%A %d %B %Y">DayFull DD MonthFull YYYY (Wednesday 18 December 2024)</option>
-                  <option value="%d %b %Y">DD Mon YYYY (18 Dec 2024)</option>
-                  <option value="%d %B %Y">DD MonthFull YYYY (18 December 2024)</option>
-                  <option value="%a %d %b %y">Day DD Mon YY (Wed 18 Dec 24)</option>
-                  <option value="%d/%m/%Y">DD/MM/YYYY (18/12/2024)</option>
-                  <option value="%m/%d/%Y">MM/DD/YYYY (12/18/2024)</option>
-                  <option value="%Y-%m-%d">YYYY-MM-DD (2024-12-18)</option>
-                  <option value="%b %d, %Y">Mon DD, YYYY (Dec 18, 2024)</option>
-                  <option value="%B %d, %Y">MonthFull DD, YYYY (December 18, 2024)</option>
-                  <option value="%a, %b %d">Day, Mon DD (Wed, Dec 18)</option>
-                  <option value="%A, %B %d">DayFull, MonthFull DD (Wednesday, December 18)</option>
-                </select>
-              </div>
-              
-              <!-- Date color controls moved to 🎨 Colors & Appearance section below -->
-              
-              <div class="field">
-                <label for="date_scroll_direction">Date Scroll Direction</label>
-                <select id="date_scroll_direction">
-                  <option value="left">Left (continuous scroll)</option>
-                  <option value="bounce">Bounce (back and forth)</option>
-                </select>
-                <p>How the date text scrolls when it's wider than the display</p>
-              </div>
-              
-              <!-- Date color controls moved to 🎨 Colors & Appearance section below -->
-            </div>
-          </div>
-        </div>
-        
-        <!-- Weather Settings Section -->
-        <div class="section" id="weather-settings">
-          <div class="section-header" onclick="toggleSection(this)">
-            <div class="section-title">🌤️ Weather Settings</div>
-            <div class="section-toggle">▼</div>
-          </div>
-          <div class="section-content">
-            
-            <!-- Weather Header Toggle -->
-            <div class="subsection">
-              <h3>☀️ Header Weather</h3>
-              <div class="grid-2">
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="weather_enabled" />
-                    Show weather in header
-                  </label>
-                  <p>Toggle ON to display weather data in the header</p>
-                </div>
-                <div class="field" id="smart_weather_duration_field" style="display: none;">
-                  <label for="smart_weather_duration">Smart Weather Duration (each)</label>
-                  <select id="smart_weather_duration">
-                    <option value="5">5 seconds</option>
-                    <option value="10">10 seconds</option>
-                    <option value="15">15 seconds</option>
-                    <option value="30">30 seconds</option>
-                    <option value="60">1 minute</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Display Options -->
-            <div class="subsection">
-              <h3>🎨 Header Display Options</h3>
-              <div class="grid">
-                <div class="field">
-                  <label for="temp_humidity_font">Smart Weather Font</label>
-                  <select id="temp_humidity_font">
-                    <option value="6x10">Medium (6x10)</option>
-                    <option value="5x8">Small (5x8)</option>
-                    <option value="4x6">Tiny (4x6)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="temperature_unit">Temperature Unit</label>
-                  <select id="temperature_unit">
-                    <option value="C">Celsius (°C)</option>
-                    <option value="F">Fahrenheit (°F)</option>
-                  </select>
-                  <p>Display unit for all temperature values</p>
-                </div>
-                <div class="field">
-                  <label for="show_temp_icon">
-                    <input type="checkbox" id="show_temp_icon" />
-                    Show Temperature Icon
-                  </label>
-                  <p>Uncheck to show "Temp" label instead of thermometer icon</p>
-                </div>
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="show_humidity_icon" />
-                    Show Humidity Icon
-                  </label>
-                  <p>Uncheck to show "Humid" label instead of droplet icon</p>
-                </div>
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="show_humidity" />
-                    Show Humidity in Header
-                  </label>
-                  <p>Toggle to show/hide humidity alongside temperature</p>
-                </div>
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="temp_humidity_rotation" />
-                    Auto-Rotate Displays
-                  </label>
-                  <p>Alternate between temperature and humidity in the header</p>
-                </div>
-                <div class="field">
-                  <label for="temp_humidity_duration">Display Duration</label>
-                  <select id="temp_humidity_duration">
-                    <option value="3">3 seconds</option>
-                    <option value="5" selected>5 seconds</option>
-                    <option value="10">10 seconds</option>
-                    <option value="15">15 seconds</option>
-                    <option value="30">30 seconds</option>
-                  </select>
-                  <p>How long each display (temperature/humidity) is shown before rotating</p>
-                </div>
-                <div class="field">
-                  <label for="temp_humidity_animation">Transition Animation</label>
-                  <select id="temp_humidity_animation">
-                    <option value="fade">Fade</option>
-                    <option value="slide">Slide</option>
-                  </select>
-                  <p>Animation style when switching between temperature and humidity</p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Weather Provider -->
-            <div class="subsection">
-              <h3>🌐 Weather Provider</h3>
-              
-              <div class="grid">
-                <div class="field">
-                  <label for="weather_service">Weather Data Source</label>
-                  <select id="weather_service">
-                    <option value="">-- Select Provider --</option>
-                    <option value="openweathermap">OpenWeatherMap API</option>
-                    <option value="local_sensor">Local I2C Sensor (Coming Soon)</option>
-                  </select>
-                  <p>Configure a provider to enable Smart Weather</p>
-                </div>
-                <div class="field">
-                  <label for="weather_update_interval">Update Interval</label>
-                  <input type="range" id="weather_update_interval" min="1" max="60" value="10" />
-                  <span id="weather_update_interval-value">10 minutes</span>
-                </div>
-              </div>
-              
-              <!-- OpenWeatherMap Settings -->
-              <div id="openweathermap_settings" style="display: none; margin-top: 1rem;">
-                <h4>OpenWeatherMap Configuration</h4>
-                <div class="grid">
-                  <div class="field">
-                    <label for="weather_api_key">API Key</label>
-                    <input type="password" id="weather_api_key" placeholder="Enter your OpenWeatherMap API key" />
-                    <p>Get a free API key from <a href="https://openweathermap.org/api" target="_blank" style="color: var(--accent);">openweathermap.org</a></p>
-                  </div>
-                  <div class="field">
-                    <label for="weather_latitude">Latitude</label>
-                    <input type="number" id="weather_latitude" step="0.000001" value="19.039583" placeholder="19.039583" />
-                  </div>
-                  <div class="field">
-                    <label for="weather_longitude">Longitude</label>
-                    <input type="number" id="weather_longitude" step="0.000001" value="73.185222" placeholder="73.185222" />
-                  </div>
-                  <div class="field">
-                    <button type="button" id="get_location_btn" class="location-btn">
-                      📍 Get My Location (GPS)
-                    </button>
-                    <p>Click to auto-fill latitude & longitude from your device's GPS</p>
-                  </div>
-                  <div class="field">
-                    <label for="weather_units">Temperature Units</label>
-                    <select id="weather_units">
-                      <option value="metric">Metric (°C)</option>
-                      <option value="imperial">Imperial (°F)</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Current Weather Display -->
-              <div id="current_weather_display" style="margin-top: 1rem; padding: 1rem; background: rgba(0,255,100,0.1); border-radius: 8px; border: 1px solid rgba(0,255,100,0.3);">
-                <h4>📊 Current Weather Data</h4>
-                <div class="grid-2">
-                  <div class="field">
-                    <strong>Temperature:</strong> <span id="current_temp">--</span>
-                  </div>
-                  <div class="field">
-                    <strong>Humidity:</strong> <span id="current_humidity">--</span>
-                  </div>
-                  <div class="field">
-                    <strong>Condition:</strong> <span id="current_condition">--</span>
-                  </div>
-                  <div class="field">
-                    <strong>Last Updated:</strong> <span id="last_weather_update">Never</span>
-                  </div>
-                </div>
-                <button type="button" id="refresh_weather_btn" style="margin-top: 0.75rem;">🔄 Refresh Weather Now</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Event Settings Section -->
-        <div class="section" id="event-settings">
-          <div class="section-header" onclick="toggleSection(this)">
-            <div class="section-title">🎉 Event Settings</div>
-            <div class="section-toggle">▼</div>
-          </div>
-          <div class="section-content">
-            <p style="margin-bottom: 1rem;">Add calendar events and special occasions that will be displayed as personalized notifications.</p>
+            </section>
 
-            <!-- Event Display Toggles -->
-            <div class="subsection">
-              <h3>🔔 Event Display Options</h3>
-              <div class="grid-2">
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                  <input type="checkbox" id="show_regular_events" checked>
-                  <span>Show Regular Events</span>
-                </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                  <input type="checkbox" id="show_special_events" checked>
-                  <span>Show Special Events (Birthdays & Anniversaries)</span>
-                </label>
+            <!-- HEADER & WEATHER -->
+            <section class="settings-section" id="weather-settings">
+              <div class="section-head">
+                <div class="section-icon"><svg class="icon"><use href="#icon-cloud"></use></svg></div>
+                <div>
+                  <h2>Header &amp; Weather</h2>
+                  <p>Configure the top header band and your weather provider.</p>
+                </div>
               </div>
-              <p>💡 Uncheck to hide event types from displaying on the clock</p>
-            </div>
-            
-            <!-- Regular Events -->
-            <div class="subsection">
-              <h3>📅 Regular Events</h3>
-              <p style="margin-bottom: 1rem;">Holidays, festivals, and general events (e.g., "Today is Diwali" → "Happy Diwali")</p>
-              
-              <!-- Add Regular Event Form -->
-              <div style="margin-bottom: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
-                <h4>➕ Add Regular Event</h4>
-                <div class="grid">
-                  <div class="field">
-                    <label for="regular_event_date">Event Date</label>
-                    <input type="text" id="regular_event_date" placeholder="DD-MM or YYYY-MM-DD" />
-                    <p>DD-MM for annual (e.g., 25-12 for Christmas) or YYYY-MM-DD for specific year</p>
+
+              <div class="section-body">
+                <div class="panel">
+                  <div class="panel-head">
+                    <h3>Header band</h3>
+                    <p>Weather, temperature, and humidity share the 10 px header.</p>
                   </div>
-                  <div class="field">
-                    <label for="regular_event_name">Event Name</label>
-                    <input type="text" id="regular_event_name" placeholder="e.g., Diwali, Christmas, Gandhi Jayanti" />
+
+                  <div class="switch-grid">
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Show weather in header</span>
+                        <span class="field-desc">Display weather status text in the header band.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="weather_enabled">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <div class="field" id="smart_weather_duration_field" style="display: none;">
+                      <label for="smart_weather_duration" class="field-label">Smart weather duration</label>
+                      <select id="smart_weather_duration">
+                        <option value="5">5 seconds</option>
+                        <option value="10">10 seconds</option>
+                        <option value="15">15 seconds</option>
+                        <option value="30">30 seconds</option>
+                        <option value="60">1 minute</option>
+                      </select>
+                      <p class="field-hint">Time each weather line shows before rotating.</p>
+                    </div>
+                  </div>
+
+                  <div class="field-grid">
+                    <div class="field">
+                      <label for="temp_humidity_font" class="field-label">Header font</label>
+                      <select id="temp_humidity_font">
+                        <option value="6x10">Medium (6x10)</option>
+                        <option value="5x8">Small (5x8)</option>
+                        <option value="4x6">Tiny (4x6)</option>
+                      </select>
+                      <p class="field-hint">Used for temperature, humidity, and weather text.</p>
+                    </div>
+                    <div class="field">
+                      <label for="temperature_unit" class="field-label">Temperature unit</label>
+                      <select id="temperature_unit">
+                        <option value="C">Celsius (°C)</option>
+                        <option value="F">Fahrenheit (°F)</option>
+                      </select>
+                      <p class="field-hint">Display unit for all temperature values.</p>
+                    </div>
+                  </div>
+
+                  <div class="switch-grid">
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Temperature icon</span>
+                        <span class="field-desc">Show a thermometer; off shows a "Temp" label.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="show_temp_icon">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Humidity icon</span>
+                        <span class="field-desc">Show a droplet; off shows a "Humid" label.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="show_humidity_icon">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Show humidity</span>
+                        <span class="field-desc">Show humidity alongside temperature.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="show_humidity">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Auto-rotate header</span>
+                        <span class="field-desc">Alternate between temperature and humidity.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="temp_humidity_rotation">
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div class="field-grid">
+                    <div class="field">
+                      <label for="temp_humidity_duration" class="field-label">Rotation duration</label>
+                      <select id="temp_humidity_duration">
+                        <option value="3">3 seconds</option>
+                        <option value="5">5 seconds</option>
+                        <option value="10">10 seconds</option>
+                        <option value="15">15 seconds</option>
+                        <option value="30">30 seconds</option>
+                      </select>
+                      <p class="field-hint">How long each reading shows before rotating.</p>
+                    </div>
+                    <div class="field">
+                      <label for="temp_humidity_animation" class="field-label">Transition animation</label>
+                      <select id="temp_humidity_animation">
+                        <option value="fade">Fade</option>
+                        <option value="slide">Slide</option>
+                      </select>
+                      <p class="field-hint">Style used when switching readings.</p>
+                    </div>
                   </div>
                 </div>
-                <button type="button" id="add_regular_event_btn" style="margin-top: 0.5rem;">➕ Add Event</button>
-                <p id="regular_event_status" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
-              </div>
-              
-              <!-- Regular Event List -->
-              <div id="regular_event_list"></div>
-            </div>
-            
-            <!-- Special Events -->
-            <div class="subsection">
-              <h3>🎂 Special Events (Birthdays & Anniversaries)</h3>
-              <p style="margin-bottom: 1rem;">Personal celebrations with names (e.g., "Today is Rahul's Birthday" → "Happy Birthday Rahul")</p>
-              
-              <!-- Add Special Event Form -->
-              <div style="margin-bottom: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
-                <h4>➕ Add Special Event</h4>
-                <div class="grid">
-                  <div class="field">
-                    <label for="special_event_date">Event Date</label>
-                    <input type="text" id="special_event_date" placeholder="DD-MM or YYYY-MM-DD" />
+
+                <div class="card-grid two-col">
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Weather provider</h3>
+                      <p>Choose a data source and tune update settings.</p>
+                    </div>
+
+                    <div class="field">
+                      <label for="weather_service" class="field-label">Data source</label>
+                      <select id="weather_service">
+                        <option value="">Select a provider</option>
+                        <option value="openweathermap">OpenWeatherMap API</option>
+                        <option value="local_sensor">Local I²C sensor (coming soon)</option>
+                      </select>
+                      <p class="field-hint">Configure a provider to enable Smart Weather.</p>
+                    </div>
+
+                    <div class="field">
+                      <div class="field-head">
+                        <label for="weather_update_interval" class="field-label">Update interval</label>
+                        <span id="weather_update_interval-value" class="range-value">10 minutes</span>
+                      </div>
+                      <input type="range" id="weather_update_interval" min="1" max="60" value="10">
+                      <p class="field-hint">How often weather data refreshes.</p>
+                    </div>
+
+                    <div id="openweathermap_settings" class="subpanel" style="display: none;">
+                      <div class="subpanel-title">OpenWeatherMap</div>
+                      <div class="field">
+                        <label for="weather_api_key" class="field-label">API key</label>
+                        <input type="password" id="weather_api_key" placeholder="Enter your OpenWeatherMap API key" autocomplete="off">
+                        <p class="field-hint">Get a free key at <a href="https://openweathermap.org/api" target="_blank" rel="noopener noreferrer">openweathermap.org</a>.</p>
+                      </div>
+                      <div class="field-grid">
+                        <div class="field">
+                          <label for="weather_latitude" class="field-label">Latitude</label>
+                          <input type="number" id="weather_latitude" step="0.000001" value="19.039583" placeholder="19.039583">
+                        </div>
+                        <div class="field">
+                          <label for="weather_longitude" class="field-label">Longitude</label>
+                          <input type="number" id="weather_longitude" step="0.000001" value="73.185222" placeholder="73.185222">
+                        </div>
+                      </div>
+                      <button type="button" id="get_location_btn" class="btn btn-secondary btn-block">
+                        <svg class="icon"><use href="#icon-pin"></use></svg><span>Use device location</span>
+                      </button>
+                      <p class="field-hint">Fills latitude and longitude from this device's GPS.</p>
+                    </div>
                   </div>
-                  <div class="field">
-                    <label for="special_event_type">Event Type</label>
-                    <select id="special_event_type">
-                      <option value="birthday">Birthday</option>
-                      <option value="anniversary">Anniversary</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="special_event_name">Name(s)</label>
-                    <input type="text" id="special_event_name" placeholder="e.g., Rahul or Ravi and Jyoti" />
-                    <p>For anniversaries, use "Name1 and Name2"</p>
-                  </div>
-                </div>
-                <button type="button" id="add_special_event_btn" style="margin-top: 0.5rem;">➕ Add Special Event</button>
-                <p id="special_event_status" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
-              </div>
-              
-              <!-- Special Event List -->
-              <div id="special_event_list"></div>
-            </div>
-            
-            <!-- Import/Export CSV -->
-            <div class="subsection">
-              <h3>📥 Import/Export Events (CSV)</h3>
-              <div class="field">
-                <label for="festivals_csv">CSV Format: Date,Event Name (one per line)</label>
-                <textarea id="festivals_csv" rows="8" placeholder="01-14,Makar Sankranti&#10;2025-01-26,Republic Day&#10;25-12,Christmas&#10;..."></textarea>
-                <p>Format: DD-MM-YYYY,Event Name or YYYY-MM-DD,Event Name (one event per line)</p>
-              </div>
-              <div style="margin-top: 0.75rem;">
-                <button type="button" id="import_csv_btn">📥 Import from CSV</button>
-                <button type="button" id="export_csv_btn" style="margin-left: 0.5rem;">📤 Export to CSV</button>
-              </div>
-              <p id="csv_status" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
-            </div>
-            
-            <!-- Indian Calendar Import -->
-            <div class="subsection">
-              <h3>🇮🇳 Indian Calendar Import</h3>
-              <p style="margin-bottom: 1rem;">Automatically fetch Indian festivals and events from DrikPanchang.com</p>
-              <div class="grid">
-                <div class="field">
-                  <label for="indian_calendar_year">Year</label>
-                  <select id="indian_calendar_year">
-                    <option value="">Current Year</option>
-                    <option value="2024">2024</option>
-                    <option value="2025">2025</option>
-                    <option value="2026" selected>2026</option>
-                    <option value="2027">2027</option>
-                    <option value="2028">2028</option>
-                    <option value="2029">2029</option>
-                    <option value="2030">2030</option>
-                  </select>
-                  <p>Select the year to fetch events for (default: current year)</p>
-                </div>
-                <div class="field">
-                  <label>Import Options</label>
-                  <div style="display: flex; gap: 10px; align-items: center;">
-                    <button type="button" id="fetch_indian_calendar_btn" class="btn" style="background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;">
-                      📥 Fetch Indian Calendar
-                    </button>
-                    <button type="button" id="clear_indian_events_btn" class="btn" style="background: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;">
-                      🗑️ Clear Indian Events
+
+                  <div class="panel" id="current_weather_display">
+                    <div class="panel-head panel-head-row">
+                      <div>
+                        <h3>Current conditions</h3>
+                        <p>Latest weather values received by the clock.</p>
+                      </div>
+                      <span class="chip"><svg class="icon"><use href="#icon-cloud"></use></svg> Latest data</span>
+                    </div>
+                    <div class="metric-grid">
+                      <div class="metric">
+                        <span class="metric-label">Temperature</span>
+                        <span id="current_temp" class="metric-value">--</span>
+                      </div>
+                      <div class="metric">
+                        <span class="metric-label">Humidity</span>
+                        <span id="current_humidity" class="metric-value">--</span>
+                      </div>
+                      <div class="metric">
+                        <span class="metric-label">Condition</span>
+                        <span id="current_condition" class="metric-value metric-text">--</span>
+                      </div>
+                      <div class="metric">
+                        <span class="metric-label">Last updated</span>
+                        <span id="last_weather_update" class="metric-value metric-text">Never</span>
+                      </div>
+                    </div>
+                    <button type="button" id="refresh_weather_btn" class="btn btn-secondary">
+                      <svg class="icon"><use href="#icon-refresh"></use></svg><span>Refresh weather now</span>
                     </button>
                   </div>
-                  <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #999;">
-                    Events will be added to your existing events. Use "Clear Indian Events" to remove only events imported from Indian Calendar.
-                  </p>
                 </div>
               </div>
-              <div id="indian_calendar_status" style="margin-top: 1rem; padding: 1rem; background: rgba(40, 167, 69, 0.1); border-radius: 8px; border: 1px solid rgba(40, 167, 69, 0.3); display: none;">
-                <div id="indian_calendar_status_text"></div>
-                <div id="indian_calendar_progress" style="margin-top: 10px; display: none;">
-                  <div style="width: 100%; background: rgba(255,255,255,0.1); height: 20px; border-radius: 10px; overflow: hidden;">
-                    <div id="indian_calendar_progress_bar" style="width: 0%; height: 100%; background: #28a745; transition: width 0.3s;"></div>
+            </section>
+
+            <!-- EVENTS -->
+            <section class="settings-section" id="event-settings">
+              <div class="section-head">
+                <div class="section-icon"><svg class="icon"><use href="#icon-calendar"></use></svg></div>
+                <div>
+                  <h2>Events &amp; Calendar</h2>
+                  <p>Manage holidays, festivals, birthdays, and anniversaries.</p>
+                </div>
+              </div>
+
+              <div class="section-body">
+                <div class="panel">
+                  <div class="panel-head">
+                    <h3>Display rules</h3>
+                    <p>Choose which event types can show on the clock.</p>
                   </div>
-                  <p style="margin-top: 5px; font-size: 0.9rem; color: #999;">Fetching events from DrikPanchang.com...</p>
+                  <div class="switch-grid">
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Show regular events</span>
+                        <span class="field-desc">Holidays, festivals, and dated events.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="show_regular_events" checked>
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="switch-row">
+                      <span class="switch-copy">
+                        <span class="field-title">Show special events</span>
+                        <span class="field-desc">Birthdays and anniversaries.</span>
+                      </span>
+                      <span class="switch">
+                        <input type="checkbox" id="show_special_events" checked>
+                        <span class="switch-ui" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 🎨 Colors & Appearance Section -->
-        <div class="section" id="color-settings">
-          <div class="section-header" onclick="toggleSection(this)">
-            <div class="section-title">🎨 Colors &amp; Appearance</div>
-            <div class="section-toggle">▼</div>
-          </div>
-          <div class="section-content">
-            
-            <!-- Time Colors -->
-            <div class="subsection">
-              <h3>⏰ Time Colors</h3>
-              <div class="field">
-                <label>Time Color Mode</label>
-                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="time_color_mode" value="ambient" id="time_mode_ambient" />
-                    ✨ Ambient Mode
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Auto color by hour</span>
-                  </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="time_color_mode" value="rainbow" id="time_mode_rainbow" />
-                    🎨 Rainbow Mode
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Moving colours across digits</span>
-                  </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="time_color_mode" value="solid" id="time_mode_solid" />
-                    🎯 Solid Color
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Pick your own colour</span>
-                  </label>
-                </div>
-              </div>
-              <div class="field" id="time_color_field">
-                <label>Time Color (solid)</label>
-                <div class="color-picker">
-                  <input type="color" id="time_color" value="#ffffff" />
-                  <span id="time_color_preview" class="color-preview" style="background: #ffffff; color: #000;">Time</span>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Date Colors -->
-            <div class="subsection">
-              <h3>📅 Date Colors</h3>
-              <div class="field">
-                <label>Date Color Mode</label>
-                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="date_color_mode" value="match_time" id="date_mode_match" />
-                    🔗 Match Time
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Use same mode as time</span>
-                  </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="date_color_mode" value="ambient" id="date_mode_ambient" />
-                    ✨ Ambient Mode
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Derived from time theme</span>
-                  </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="date_color_mode" value="rainbow" id="date_mode_rainbow" />
-                    🎨 Rainbow Mode
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Moving colours across date</span>
-                  </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="date_color_mode" value="solid" id="date_mode_solid" />
-                    🎯 Solid Color
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Pick your own colour</span>
-                  </label>
-                </div>
-              </div>
-              <div class="field" id="date_color_field">
-                <label>Date Color (solid)</label>
-                <div class="color-picker">
-                  <input type="color" id="date_color" value="#ffffff" />
-                  <span id="date_color_preview" class="color-preview" style="background: #ffffff; color: #000;">Date</span>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Notification Colors -->
-            <div class="subsection">
-              <h3>🔔 Notification Colors</h3>
-              <div class="field">
-                <label>Notification Color Mode</label>
-                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="notif_color_mode" value="match_time_dimmed" id="notif_mode_dimmed" />
-                    🔗 Match Time (dimmed)
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Time colour with dimming (default)</span>
-                  </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="notif_color_mode" value="ambient" id="notif_mode_ambient" />
-                    ✨ Ambient Mode
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Ambient colours for notifications</span>
-                  </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="notif_color_mode" value="rainbow" id="notif_mode_rainbow" />
-                    🎨 Rainbow Mode
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Animated colours for notifications</span>
-                  </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: normal;">
-                    <input type="radio" name="notif_color_mode" value="solid" id="notif_mode_solid" />
-                    🎯 Solid Color
-                    <span style="font-size: 0.8rem; opacity: 0.7;">Pick your own colour</span>
-                  </label>
-                </div>
-              </div>
-              <div class="field" id="notif_color_field">
-                <label>Notification Color (solid)</label>
-                <div class="color-picker">
-                  <input type="color" id="notif_color" value="#ffffff" />
-                  <span id="notif_color_preview" class="color-preview" style="background: #ffffff; color: #000;">Notification</span>
-                </div>
-              </div>
-              <div class="field" id="notif_dim_field">
-                <label for="notif_dim_percent">Notification dimming (relative to time)</label>
-                <input type="range" id="notif_dim_percent" min="0" max="30" step="1" />
-                <span id="notif_dim_percent-value"></span>
-                <p>Notifications are drawn this many percent dimmer than the main time text</p>
-              </div>
-            </div>
-          </div>
-        </div>
+                <div class="card-grid two-col">
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Regular events</h3>
+                      <p>Use DD-MM for a yearly event, or YYYY-MM-DD for one date.</p>
+                    </div>
+                    <div class="event-form">
+                      <div class="field-grid">
+                        <div class="field">
+                          <label for="regular_event_date" class="field-label">Event date</label>
+                          <input type="text" id="regular_event_date" placeholder="DD-MM or YYYY-MM-DD">
+                          <p class="field-hint">Example: 25-12 for Christmas.</p>
+                        </div>
+                        <div class="field">
+                          <label for="regular_event_name" class="field-label">Event name</label>
+                          <input type="text" id="regular_event_name" placeholder="e.g. Diwali, Christmas">
+                        </div>
+                      </div>
+                      <div class="form-actions">
+                        <button type="button" id="add_regular_event_btn" class="btn btn-secondary">
+                          <svg class="icon"><use href="#icon-plus"></use></svg><span>Add event</span>
+                        </button>
+                        <p id="regular_event_status" class="form-status"></p>
+                      </div>
+                    </div>
+                    <div id="regular_event_list" class="event-list"></div>
+                  </div>
 
-        <!-- Display Settings Section -->
-        <div class="section" id="display-settings">
-          <div class="section-header" onclick="toggleSection(this)">
-            <div class="section-title">🖥️ Display Settings</div>
-            <div class="section-toggle">▼</div>
-          </div>
-          <div class="section-content">
-            
-            <!-- Sleep Mode Settings -->
-            <div class="subsection">
-              <h3>🌙 Sleep Mode (Minimal Display)</h3>
-              <p style="margin-bottom: 1rem;">Reduce distractions during sleep hours by showing only the time display</p>
-              <div class="grid">
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="sleep_mode_enabled" />
-                    Time-Based Sleep Mode (Midnight - 5 AM)
-                  </label>
-                  <p>🕛 Automatically shows only time from 12:00 AM to 5:00 AM</p>
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Special events</h3>
+                      <p>Birthdays and anniversaries repeat every year.</p>
+                    </div>
+                    <div class="event-form">
+                      <div class="field-grid two-col">
+                        <div class="field">
+                          <label for="special_event_date" class="field-label">Event date</label>
+                          <input type="text" id="special_event_date" placeholder="DD-MM or DD-MM-YYYY">
+                        </div>
+                        <div class="field">
+                          <label for="special_event_type" class="field-label">Event type</label>
+                          <select id="special_event_type">
+                            <option value="birthday">Birthday</option>
+                            <option value="anniversary">Anniversary</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label for="special_event_name" class="field-label">Name(s)</label>
+                        <input type="text" id="special_event_name" placeholder="e.g. Rahul or Ravi and Jyoti">
+                        <p class="field-hint">For anniversaries, use "Name1 and Name2".</p>
+                      </div>
+                      <div class="form-actions">
+                        <button type="button" id="add_special_event_btn" class="btn btn-secondary">
+                          <svg class="icon"><use href="#icon-plus"></use></svg><span>Add special event</span>
+                        </button>
+                        <p id="special_event_status" class="form-status"></p>
+                      </div>
+                    </div>
+                    <div id="special_event_list" class="event-list"></div>
+                  </div>
                 </div>
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="sleep_mode_auto_lux" />
-                    Auto Sleep Mode (Light Sensor)
-                  </label>
-                  <p>💡 Automatically activates when ambient light drops below threshold</p>
-                </div>
-                <div class="field">
-                  <label for="sleep_mode_lux_threshold">Light Threshold (Lux)</label>
-                  <input type="range" id="sleep_mode_lux_threshold" min="0" max="5" step="0.1" />
-                  <span id="sleep_mode_lux_threshold-value"></span>
-                  <p>Activates sleep mode when light level falls below this value (0 = complete darkness)</p>
-                </div>
-                <div class="field">
-                  <label for="sleep_mode_brightness">Sleep Brightness</label>
-                  <input type="range" id="sleep_mode_brightness" min="1" max="30" />
-                  <span id="sleep_mode_brightness-value"></span>
-                  <p>🌙 Brightness level when sleep mode is active (lower = darker)</p>
-                </div>
-                <div class="field">
-                  <label for="sleep_mode_transition_speed">Transition Speed</label>
-                  <input type="range" id="sleep_mode_transition_speed" min="1" max="5" />
-                  <span id="sleep_mode_transition_speed-value"></span>
-                  <p>⏱️ Smoothness of brightness fade (1=very smooth/slow, 5=fast/instant)</p>
-                </div>
-              </div>
-              <div style="margin-top: 1rem; padding: 1rem; background: rgba(100,100,255,0.1); border-radius: 8px; border: 1px solid rgba(100,100,255,0.3);">
-                <strong>ℹ️ Sleep Mode Behavior:</strong>
-                <ul style="margin: 0.5rem 0 0 1.5rem; line-height: 1.6;">
-                  <li>✅ Shows: Time display only</li>
-                  <li>❌ Hides: Date, weather/temperature/humidity header, notifications, greetings</li>
-                  <li>🔇 Both modes can be active simultaneously (either condition triggers sleep mode)</li>
-                  <li>⏰ Perfect for bedroom use - minimal distraction while still showing time</li>
-                </ul>
-              </div>
-            </div>
-            
-            <!-- Brightness Settings -->
-            <div class="subsection">
-              <h3>💡 Brightness Control</h3>
-              <div class="grid">
-                <div class="field">
-                  <label>
-                    <input type="checkbox" id="auto_brightness" />
-                    Auto-Brightness (BH1750 Light Sensor)
-                  </label>
-                  <p>✨ Automatically adjusts brightness based on ambient light</p>
-                </div>
-                <div class="field">
-                  <label for="brightness">Manual Brightness</label>
-                  <input type="range" id="brightness" min="1" max="100" />
-                  <span id="brightness-value"></span>
-                  <p>Used when auto-brightness is disabled</p>
-                </div>
-                <div class="field">
-                  <label for="auto_brightness_min">Auto-Brightness Minimum</label>
-                  <input type="range" id="auto_brightness_min" min="1" max="50" disabled />
-                  <span id="auto_brightness_min-value"></span>
-                  <p>Minimum brightness in dark rooms</p>
-                </div>
-                <div class="field">
-                  <label for="auto_brightness_max">Auto-Brightness Maximum</label>
-                  <input type="range" id="auto_brightness_max" min="50" max="100" disabled />
-                  <span id="auto_brightness_max-value"></span>
-                  <p>Maximum brightness in bright rooms</p>
-                </div>
-                <div class="field">
-                  <label for="auto_brightness_comfort_gain">Auto-Brightness Sensitivity</label>
-                  <input type="range" id="auto_brightness_comfort_gain" min="0.5" max="2.0" step="0.05" disabled />
-                  <span id="auto_brightness_comfort_gain-value"></span>
-                  <p>Higher = brighter for the same lux (default 1.0)</p>
-                </div>
-                <div class="field">
-                  <label for="auto_brightness_brightness_sensitivity">Brightness Curve Steepness</label>
-                  <input type="range" id="auto_brightness_brightness_sensitivity" min="0.5" max="2.0" step="0.05" disabled />
-                  <span id="auto_brightness_brightness_sensitivity-value"></span>
-                  <p>Higher = more responsive to light changes (default 1.0)</p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Other Display Settings -->
-            <div class="subsection">
-              <h3>⚙️ Other Settings</h3>
-              <div class="grid">
-                <div class="field">
-                  <label for="global_scroll_speed">Global scroll speed</label>
-                  <input type="range" id="global_scroll_speed" min="0" max="5" step="0.1" />
-                  <span id="global_scroll_speed-value"></span>
-                  <p>Controls scrolling speed for date, notifications, and header text</p>
-                </div>
-                <div class="field">
-                  <label for="space_width_adjust">Space width adjust</label>
-                  <input type="range" id="space_width_adjust" min="-5" max="5" />
-                  <span id="space_width_adjust-value"></span>
-                </div>
-                <!-- Notification dimming moved to 🎨 Colors & Appearance section below -->
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- WiFi Settings Section -->
-        <div class="section" id="wifi-settings">
-          <div class="section-header" onclick="toggleSection(this)">
-            <div class="section-title">📶 WiFi Settings</div>
-            <div class="section-toggle">▼</div>
-          </div>
-          <div class="section-content">
-            
-            <!-- Current WiFi Status -->
-            <div class="subsection">
-              <h3>📡 Current Status</h3>
-              <div id="wifi-status-display" style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 15px;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                  <span style="color: #999;">Connection:</span>
-                  <span id="wifi-connection-status" style="font-weight: 600;">Checking...</span>
+                <div class="panel">
+                  <details class="details-panel">
+                    <summary>
+                      <span class="summary-left">
+                        <svg class="icon"><use href="#icon-sliders"></use></svg>
+                        <span>
+                          <span class="summary-title">CSV import &amp; export</span>
+                          <span class="summary-sub">Edit the full event list as text</span>
+                        </span>
+                      </span>
+                      <svg class="icon summary-chevron"><use href="#icon-chevron"></use></svg>
+                    </summary>
+                    <div class="details-body">
+                      <div class="field">
+                        <label for="festivals_csv" class="field-label">Event CSV</label>
+                        <textarea id="festivals_csv" rows="8" placeholder="01-01-2026,2026,English New Year&#10;25-12,2026,Christmas&#10;14-02,*,BIRTHDAY:Rahul"></textarea>
+                        <p class="field-hint">One event per line: <code>date,year,event</code>. Use <code>*</code> for special events.</p>
+                      </div>
+                      <div class="button-row">
+                        <button type="button" id="import_csv_btn" class="btn btn-secondary">
+                          <svg class="icon"><use href="#icon-upload"></use></svg><span>Import CSV</span>
+                        </button>
+                        <button type="button" id="export_csv_btn" class="btn btn-ghost">
+                          <svg class="icon"><use href="#icon-download"></use></svg><span>Export CSV</span>
+                        </button>
+                      </div>
+                      <p id="csv_status" class="form-status"></p>
+                    </div>
+                  </details>
                 </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                  <span style="color: #999;">Network:</span>
-                  <span id="wifi-current-network" style="font-weight: 600;">-</span>
+
+                <div class="panel">
+                  <div class="panel-head panel-head-row">
+                    <div>
+                      <h3>Indian calendar</h3>
+                      <p>Fetch festivals and holidays from DrikPanchang and merge new events.</p>
+                    </div>
+                    <span class="chip"><svg class="icon"><use href="#icon-calendar"></use></svg> DrikPanchang</span>
+                  </div>
+                  <div class="field-grid">
+                    <div class="field">
+                      <label for="indian_calendar_year" class="field-label">Year</label>
+                      <select id="indian_calendar_year">
+                        <option value="">Current year (auto)</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                      </select>
+                      <p class="field-hint">Fetch a specific year or let the clock choose this year.</p>
+                    </div>
+                    <div class="field">
+                      <span class="field-label">Actions</span>
+                      <div class="button-row">
+                        <button type="button" id="fetch_indian_calendar_btn" class="btn btn-primary">
+                          <svg class="icon"><use href="#icon-download"></use></svg><span>Fetch Indian calendar</span>
+                        </button>
+                        <button type="button" id="clear_indian_events_btn" class="btn btn-danger-ghost">
+                          <svg class="icon"><use href="#icon-trash"></use></svg><span>Clear regular events</span>
+                        </button>
+                      </div>
+                      <p class="field-hint">Fetch merges new events. Clear removes all regular events and keeps special events.</p>
+                    </div>
+                  </div>
+                  <div id="indian_calendar_status" class="inline-status" style="display: none;">
+                    <div id="indian_calendar_status_text"></div>
+                    <div id="indian_calendar_progress" class="progress-wrap" style="display: none;">
+                      <div class="progress-track">
+                        <div id="indian_calendar_progress_bar" class="progress-bar" style="width: 0%;"></div>
+                      </div>
+                      <p class="field-hint">Fetching events from DrikPanchang.com...</p>
+                    </div>
+                  </div>
                 </div>
-                <div style="display: flex; justify-content: space-between;">
-                  <span style="color: #999;">IP Address:</span>
-                  <span id="wifi-ip-address" style="font-weight: 600;">-</span>
+              </div>
+            </section>
+
+            <!-- DISPLAY & POWER -->
+            <section class="settings-section" id="display-settings">
+              <div class="section-head">
+                <div class="section-icon"><svg class="icon"><use href="#icon-display"></use></svg></div>
+                <div>
+                  <h2>Display &amp; Power</h2>
+                  <p>Sleep schedule, brightness control, and text motion.</p>
                 </div>
               </div>
-            </div>
 
-            <!-- WiFi Actions -->
-            <div class="subsection">
-              <h3>🔧 WiFi Actions</h3>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem;">
-                <button type="button" class="btn" onclick="openWiFiSetup()" style="background: var(--accent); color: white;">
-                  🌐 Change WiFi Network
-                </button>
-                <button type="button" class="btn" onclick="refreshWiFiStatus()" style="background: #6c757d; color: white;">
-                  🔄 Refresh Status
-                </button>
+              <div class="section-body">
+                <div class="card-grid two-col">
+                  <div class="panel">
+                    <div class="panel-head panel-head-row">
+                      <div>
+                        <h3>Sleep mode</h3>
+                        <p>Show only the time during rest hours.</p>
+                      </div>
+                      <span class="chip"><svg class="icon"><use href="#icon-moon"></use></svg> Minimal</span>
+                    </div>
+
+                    <div class="field-stack">
+                      <label class="switch-row">
+                        <span class="switch-copy">
+                          <span class="field-title">Time-based sleep</span>
+                          <span class="field-desc">Active from 12:00 AM to 5:00 AM.</span>
+                        </span>
+                        <span class="switch">
+                          <input type="checkbox" id="sleep_mode_enabled">
+                          <span class="switch-ui" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                      <label class="switch-row">
+                        <span class="switch-copy">
+                          <span class="field-title">Light-sensor sleep</span>
+                          <span class="field-desc">Active when ambient light drops below the threshold.</span>
+                        </span>
+                        <span class="switch">
+                          <input type="checkbox" id="sleep_mode_auto_lux">
+                          <span class="switch-ui" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <div class="field">
+                      <div class="field-head">
+                        <label for="sleep_mode_lux_threshold" class="field-label">Light threshold</label>
+                        <span id="sleep_mode_lux_threshold-value" class="range-value"></span>
+                      </div>
+                      <input type="range" id="sleep_mode_lux_threshold" min="0" max="5" step="0.1">
+                      <p class="field-hint">0 = complete darkness.</p>
+                    </div>
+
+                    <div class="field-grid">
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="sleep_mode_brightness" class="field-label">Sleep brightness</label>
+                          <span id="sleep_mode_brightness-value" class="range-value"></span>
+                        </div>
+                        <input type="range" id="sleep_mode_brightness" min="1" max="30">
+                      </div>
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="sleep_mode_transition_speed" class="field-label">Fade speed</label>
+                          <span id="sleep_mode_transition_speed-value" class="range-value"></span>
+                        </div>
+                        <input type="range" id="sleep_mode_transition_speed" min="1" max="5">
+                      </div>
+                    </div>
+
+                    <div class="callout">
+                      <strong>Sleep mode hides</strong> the date, weather header, notifications, and greetings. Both sleep modes can be active together; either one triggers it.
+                    </div>
+                  </div>
+
+                  <div class="panel">
+                    <div class="panel-head panel-head-row">
+                      <div>
+                        <h3>Brightness</h3>
+                        <p>Manual level or automatic control from the BH1750 sensor.</p>
+                      </div>
+                      <span class="chip"><svg class="icon"><use href="#icon-sun"></use></svg> Light</span>
+                    </div>
+
+                    <div class="field-stack">
+                      <label class="switch-row">
+                        <span class="switch-copy">
+                          <span class="field-title">Auto brightness</span>
+                          <span class="field-desc">Adjust brightness from ambient light.</span>
+                        </span>
+                        <span class="switch">
+                          <input type="checkbox" id="auto_brightness">
+                          <span class="switch-ui" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <div class="field">
+                      <div class="field-head">
+                        <label for="brightness" class="field-label">Manual brightness</label>
+                        <span id="brightness-value" class="range-value"></span>
+                      </div>
+                      <input type="range" id="brightness" min="1" max="100">
+                      <p class="field-hint">Used when auto brightness is off.</p>
+                    </div>
+
+                    <div class="field-grid two-col">
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="auto_brightness_min" class="field-label">Minimum</label>
+                          <span id="auto_brightness_min-value" class="range-value"></span>
+                        </div>
+                        <input type="range" id="auto_brightness_min" min="1" max="50" disabled>
+                      </div>
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="auto_brightness_max" class="field-label">Maximum</label>
+                          <span id="auto_brightness_max-value" class="range-value"></span>
+                        </div>
+                        <input type="range" id="auto_brightness_max" min="50" max="100" disabled>
+                      </div>
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="auto_brightness_comfort_gain" class="field-label">Comfort gain</label>
+                          <span id="auto_brightness_comfort_gain-value" class="range-value"></span>
+                        </div>
+                        <input type="range" id="auto_brightness_comfort_gain" min="0.5" max="2.0" step="0.05" disabled>
+                        <p class="field-hint">Higher = brighter for the same lux.</p>
+                      </div>
+                      <div class="field">
+                        <div class="field-head">
+                          <label for="auto_brightness_brightness_sensitivity" class="field-label">Curve steepness</label>
+                          <span id="auto_brightness_brightness_sensitivity-value" class="range-value"></span>
+                        </div>
+                        <input type="range" id="auto_brightness_brightness_sensitivity" min="0.5" max="2.0" step="0.05" disabled>
+                        <p class="field-hint">Higher = faster response to light changes.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-head">
+                    <h3>Scroll &amp; spacing</h3>
+                    <p>Global timing for scrolling text and character spacing.</p>
+                  </div>
+                  <div class="field-grid two-col">
+                    <div class="field">
+                      <div class="field-head">
+                        <label for="global_scroll_speed" class="field-label">Global scroll speed</label>
+                        <span id="global_scroll_speed-value" class="range-value"></span>
+                      </div>
+                      <input type="range" id="global_scroll_speed" min="0" max="5" step="0.1">
+                      <p class="field-hint">Applies to the date, notifications, and header text.</p>
+                    </div>
+                    <div class="field">
+                      <div class="field-head">
+                        <label for="space_width_adjust" class="field-label">Space width adjust</label>
+                        <span id="space_width_adjust-value" class="range-value"></span>
+                      </div>
+                      <input type="range" id="space_width_adjust" min="-5" max="5">
+                      <p class="field-hint">Negative values make spaces tighter.</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <p style="color: #999; font-size: 0.9rem; margin: 0;">
-                Click "Change WiFi Network" to scan for available networks and connect to a different WiFi.
-              </p>
-            </div>
+            </section>
 
-            <!-- Hotspot Info -->
-            <div class="subsection">
-              <h3>🔥 Hotspot Mode</h3>
-              <div style="padding: 15px; background: rgba(255, 193, 7, 0.1); border-radius: 8px; border-left: 4px solid #ffc107;">
-                <p style="margin: 0 0 10px 0; font-weight: 600; color: #ffc107;">
-                  📡 When WiFi is unavailable
-                </p>
-                <p style="margin: 0; color: #ccc; font-size: 0.9rem; line-height: 1.6;">
-                  The clock automatically creates a hotspot named <strong style="color: #ffc107;">"MORPH"</strong> with password <strong style="color: #ffc107;">"morphclock"</strong>. 
-                  Connect to it from your phone or laptop to configure WiFi settings.
-                </p>
+            <!-- NETWORK -->
+            <section class="settings-section" id="wifi-settings">
+              <div class="section-head">
+                <div class="section-icon"><svg class="icon"><use href="#icon-wifi"></use></svg></div>
+                <div>
+                  <h2>Network</h2>
+                  <p>WiFi connection status, saved networks, and hotspot fallback.</p>
+                </div>
               </div>
-            </div>
 
-            <!-- Saved Networks -->
-            <div class="subsection">
-              <h3>💾 Saved Networks</h3>
-              <div id="saved-networks-list" style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px;">
-                <p style="color: #999; margin: 0;">Loading...</p>
+              <div class="section-body">
+                <div class="card-grid two-col">
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Connection status</h3>
+                      <p>Current network state of the clock.</p>
+                    </div>
+                    <div class="stat-list">
+                      <div class="stat-row">
+                        <span class="stat-label">Connection</span>
+                        <span id="wifi-connection-status" class="stat-value">Checking...</span>
+                      </div>
+                      <div class="stat-row">
+                        <span class="stat-label">Network</span>
+                        <span id="wifi-current-network" class="stat-value">-</span>
+                      </div>
+                      <div class="stat-row">
+                        <span class="stat-label">IP address</span>
+                        <span id="wifi-ip-address" class="stat-value">-</span>
+                      </div>
+                    </div>
+                    <div class="button-row">
+                      <button type="button" class="btn btn-primary" onclick="openWiFiSetup()">
+                        <svg class="icon"><use href="#icon-wifi"></use></svg><span>Change WiFi network</span>
+                      </button>
+                      <button type="button" class="btn btn-secondary" onclick="refreshWiFiStatus()">
+                        <svg class="icon"><use href="#icon-refresh"></use></svg><span>Refresh status</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="panel">
+                    <div class="panel-head">
+                      <h3>Hotspot fallback</h3>
+                      <p>Used when no configured WiFi is reachable.</p>
+                    </div>
+                    <div class="callout callout-warning">
+                      The clock creates a hotspot named <strong>MORPH</strong> with password <strong>morphclock</strong>. Connect to it from a phone or laptop to configure WiFi.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-head">
+                    <h3>Saved networks</h3>
+                    <p>Networks stored on the clock.</p>
+                  </div>
+                  <div id="saved-networks-list" class="saved-networks">
+                    <p class="empty-state">Loading...</p>
+                  </div>
+                </div>
               </div>
-            </div>
+            </section>
 
-          </div>
-        </div>
-        
-      </form>
-      
-      <p id="status"></p>
-    </div>
-    
-    <!-- Floating Action Buttons -->
-    <div class="floating-actions">
-      <div class="floating-actions-content">
-        <button type="button" id="save-settings-btn">💾 Save Settings</button>
-        <button type="button" id="reset-defaults">🔄 Reset Defaults</button>
-        <button type="button" id="restart-clock">🔌 Restart Clock</button>
-        <button type="button" id="reboot-pi">🔄 Reboot Pi</button>
+            <!-- SYSTEM -->
+            <section class="settings-section" id="system-settings">
+              <div class="section-head">
+                <div class="section-icon"><svg class="icon"><use href="#icon-sliders"></use></svg></div>
+                <div>
+                  <h2>System</h2>
+                  <p>Reset settings or restart the clock service and device.</p>
+                </div>
+              </div>
+
+              <div class="section-body">
+                <div class="action-grid">
+                  <div class="action-card">
+                    <div class="action-icon"><svg class="icon"><use href="#icon-reset"></use></svg></div>
+                    <div class="action-copy">
+                      <h3>Reset defaults</h3>
+                      <p>Restore every setting to its default value.</p>
+                    </div>
+                    <button type="button" id="reset-defaults" class="btn btn-warning-ghost">Reset defaults</button>
+                  </div>
+                  <div class="action-card">
+                    <div class="action-icon"><svg class="icon"><use href="#icon-restart"></use></svg></div>
+                    <div class="action-copy">
+                      <h3>Restart clock</h3>
+                      <p>Restart the clock service only; WiFi stays connected.</p>
+                    </div>
+                    <button type="button" id="restart-clock" class="btn btn-secondary">Restart clock</button>
+                  </div>
+                  <div class="action-card action-card-danger">
+                    <div class="action-icon"><svg class="icon"><use href="#icon-power"></use></svg></div>
+                    <div class="action-copy">
+                      <h3>Reboot Pi</h3>
+                      <p>Reboot the entire device, including WiFi.</p>
+                    </div>
+                    <button type="button" id="reboot-pi" class="btn btn-danger-ghost">Reboot Pi</button>
+                  </div>
+                </div>
+                <p id="status" class="system-status" role="status"></p>
+              </div>
+            </section>
+          </form>
+        </main>
+
+        <footer class="footer-note">MORPH Pixel Clock · Local control panel</footer>
       </div>
     </div>
-    
-    <script src="/static/js/events.js"></script>
-    <script src="/static/js/settings.js"></script>
-    <script>
-      // Section toggle functionality
-      function toggleSection(header) {
-        const section = header.parentElement;
-        section.classList.toggle('collapsed');
+  </div>
+
+  <script src="/static/js/events.js"></script>
+  <script src="/static/js/settings.js"></script>
+  <script>
+    (function () {
+      // Save button in the top bar
+      const saveBtn = document.getElementById('save-settings-btn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          saveSettings(e);
+        });
       }
-      
-      // Scroll to section functionality
-      function scrollToSection(sectionId) {
-        const section = document.getElementById(sectionId);
-        if (section) {
-          // Expand the section if collapsed
-          section.classList.remove('collapsed');
-          
-          // Scroll to section with offset for header
-          const pageHeader = document.querySelector('.page-header');
-          const navSection = document.querySelector('.section-nav');
-          const headerHeight = pageHeader ? pageHeader.offsetHeight : 0;
-          const navHeight = navSection ? navSection.offsetHeight : 0;
-          const offset = headerHeight + navHeight + 20;
-          const elementPosition = section.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - offset;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
+
+      // Active section highlighting for desktop sidebar and mobile tabs
+      const sections = Array.from(document.querySelectorAll('.settings-section'));
+      const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
+      let currentSection = sections.length ? sections[0].id : '';
+
+      function setActiveNav(sectionId) {
+        if (!sectionId || sectionId === currentSection) return;
+        currentSection = sectionId;
+        navLinks.forEach(function (link) {
+          const isActive = link.dataset.navTarget === sectionId;
+          link.classList.toggle('active', isActive);
+          if (isActive && link.classList.contains('mobile-nav-link')) {
+            link.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+          }
+        });
       }
-      
-      // Save button in header - directly call saveSettings instead of dispatching submit
-      document.getElementById('save-settings-btn').addEventListener('click', function(e) {
+
+      function updateActiveNav() {
+        if (!sections.length) return;
+        let activeId = sections[0].id;
+        const marker = window.innerWidth >= 1100 ? 140 : 190;
+        sections.forEach(function (section) {
+          if (section.getBoundingClientRect().top <= marker) {
+            activeId = section.id;
+          }
+        });
+        setActiveNav(activeId);
+      }
+
+      let scrollTick = false;
+      window.addEventListener('scroll', function () {
+        if (scrollTick) return;
+        scrollTick = true;
+        window.requestAnimationFrame(function () {
+          scrollTick = false;
+          updateActiveNav();
+        });
+      }, { passive: true });
+      window.addEventListener('resize', updateActiveNav);
+      document.addEventListener('app:ready', updateActiveNav);
+
+      // Unsaved changes indicator
+      const form = document.getElementById('settings-form');
+      const unsavedIndicator = document.getElementById('unsaved-indicator');
+      let isDirty = false;
+
+      function setDirty(value) {
+        isDirty = value;
+        if (unsavedIndicator) unsavedIndicator.hidden = !value;
+      }
+
+      if (form) {
+        form.addEventListener('input', function () { setDirty(true); });
+        form.addEventListener('change', function () { setDirty(true); });
+      }
+      document.addEventListener('settings:saved', function () { setDirty(false); });
+      document.addEventListener('app:ready', function () { setDirty(false); });
+
+      window.addEventListener('beforeunload', function (e) {
+        if (!isDirty) return;
         e.preventDefault();
-        saveSettings(e);
+        e.returnValue = '';
       });
-      
-      // WiFi Status Functions
-      async function refreshWiFiStatus() {
+
+      // WiFi status and saved networks
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text == null ? '' : String(text);
+        return div.innerHTML;
+      }
+
+      window.refreshWiFiStatus = async function () {
         try {
           const response = await fetch('/api/wifi/status');
           const data = await response.json();
-          
+
           const statusEl = document.getElementById('wifi-connection-status');
           const networkEl = document.getElementById('wifi-current-network');
           const ipEl = document.getElementById('wifi-ip-address');
-          
+
           if (data.connected) {
-            statusEl.textContent = '✅ Connected';
-            statusEl.style.color = '#28a745';
+            statusEl.textContent = 'Connected';
+            statusEl.className = 'stat-value stat-ok';
             networkEl.textContent = data.ssid || 'Unknown';
             ipEl.textContent = data.ip_address || '-';
           } else if (data.hotspot_active) {
-            statusEl.textContent = '🔥 Hotspot Mode';
-            statusEl.style.color = '#ff9800';
+            statusEl.textContent = 'Hotspot mode';
+            statusEl.className = 'stat-value stat-warn';
             networkEl.textContent = 'MORPH';
             ipEl.textContent = '192.168.4.1';
           } else {
-            statusEl.textContent = '❌ Disconnected';
-            statusEl.style.color = '#dc3545';
+            statusEl.textContent = 'Disconnected';
+            statusEl.className = 'stat-value stat-bad';
             networkEl.textContent = '-';
             ipEl.textContent = '-';
           }
-          
-          // Also load saved networks
-          loadSavedNetworks();
+
+          window.loadSavedNetworks();
         } catch (error) {
           console.error('Error refreshing WiFi status:', error);
+          const statusEl = document.getElementById('wifi-connection-status');
+          if (statusEl) {
+            statusEl.textContent = 'Unavailable';
+            statusEl.className = 'stat-value stat-bad';
+          }
         }
-      }
+      };
 
-      async function loadSavedNetworks() {
+      window.loadSavedNetworks = async function () {
+        const listEl = document.getElementById('saved-networks-list');
         try {
           const response = await fetch('/api/wifi/saved');
           const data = await response.json();
-          
-          const listEl = document.getElementById('saved-networks-list');
-          
-          if (data.networks && data.networks.length > 0) {
-            let html = '<div style="display: flex; flex-direction: column; gap: 8px;">';
-            data.networks.forEach(network => {
+
+          const networks = data.networks || [];
+          if (networks.length > 0) {
+            let html = '<div class="saved-grid">';
+            networks.forEach(function (network, index) {
               const date = new Date(network.saved_at * 1000).toLocaleDateString();
               html += `
-                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 6px;">
-                  <div>
-                    <div style="font-weight: 600;">${escapeHtml(network.ssid)}</div>
-                    <div style="font-size: 12px; color: #999;">Saved on ${date}</div>
+                <div class="saved-item">
+                  <div class="saved-info">
+                    <span class="saved-ssid">${escapeHtml(network.ssid)}</span>
+                    <span class="saved-date">Saved ${date}</span>
                   </div>
-                  <button type="button" onclick="forgetNetwork('${escapeHtml(network.ssid)}')" style="padding: 6px 12px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">
-                    🗑️ Forget
+                  <button type="button" class="btn btn-small btn-danger-ghost js-forget-network" data-index="${index}">
+                    Forget
                   </button>
                 </div>
               `;
             });
             html += '</div>';
             listEl.innerHTML = html;
+            listEl.querySelectorAll('.js-forget-network').forEach(function (button) {
+              button.addEventListener('click', function () {
+                const network = networks[Number(button.dataset.index)];
+                if (network) window.forgetNetwork(network.ssid);
+              });
+            });
           } else {
-            listEl.innerHTML = '<p style="color: #999; margin: 0;">No saved networks</p>';
+            listEl.innerHTML = '<p class="empty-state">No saved networks yet.</p>';
           }
         } catch (error) {
           console.error('Error loading saved networks:', error);
-          document.getElementById('saved-networks-list').innerHTML = 
-            '<p style="color: #dc3545; margin: 0;">Error loading saved networks</p>';
+          listEl.innerHTML = '<p class="empty-state">Unable to load saved networks.</p>';
         }
-      }
+      };
 
-      async function forgetNetwork(ssid) {
+      window.forgetNetwork = async function (ssid) {
         if (!confirm(`Forget network "${ssid}"?`)) {
           return;
         }
-        
         try {
           const response = await fetch(`/api/wifi/saved/${encodeURIComponent(ssid)}`, {
             method: 'DELETE'
           });
-          
           if (response.ok) {
-            alert(`Network "${ssid}" forgotten`);
-            loadSavedNetworks();
+            showToast(`Network "${ssid}" forgotten`, 'success', 3000);
+            window.loadSavedNetworks();
           } else {
-            alert('Failed to forget network');
+            showToast('Failed to forget network', 'error', 4000);
           }
         } catch (error) {
           console.error('Error forgetting network:', error);
-          alert('Error forgetting network');
+          showToast('Unable to forget network', 'error', 4000);
         }
-      }
+      };
 
-      function openWiFiSetup() {
-        // Open WiFi setup page in new tab
+      window.openWiFiSetup = function () {
         window.open('/wifi-setup', '_blank');
-      }
+      };
 
-      function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-      }
-
-      // Load WiFi status on page load
-      document.addEventListener('DOMContentLoaded', function() {
-        // Load WiFi status
-        refreshWiFiStatus();
-        
-        // Refresh WiFi status every 30 seconds
-        setInterval(refreshWiFiStatus, 30000);
+      document.addEventListener('DOMContentLoaded', function () {
+        window.refreshWiFiStatus();
+        window.setInterval(window.refreshWiFiStatus, 30000);
       });
-    </script>
-  </body>
+    })();
+  </script>
+</body>
 </html>
