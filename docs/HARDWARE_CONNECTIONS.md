@@ -1,4 +1,4 @@
-# Hardware Connections – Raspberry Pi 2W
+# Hardware Connections – Raspberry Pi Zero 2 W
 
 This document describes all hardware wiring used in this project.
 Update this file whenever connections change.
@@ -180,3 +180,4 @@ pip3 install adafruit-circuitpython-sht31d
 | 2025-12-21 | Initial wiring documented |
 | 2025-01-XX | Added passive buzzer on GPIO 16 |
 | 2025-01-XX | Added SHT3X indoor temp/humidity sensor |
+| 2026-12-18 | Docs updated for v1.1.0; title made consistent with Pi Zero 2 W |

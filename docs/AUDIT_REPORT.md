@@ -3,7 +3,7 @@
 > **Date:** June 8, 2026
 > **Scope:** Full codebase audit — web UI, clock display logic, all features, components, sensors, and edge cases
 >
-> **Note (2026-12-18):** This is the historical June audit. The current audit and fix status are in `audit/AUDIT_REPORT_2026-12-18.md`. The 2026-12-18 fix pass fixed H1–H6 and M11; some "✅ FIXED" notes in this old file were inactive or incomplete.
+> **Note (2026-12-18):** This is the historical June audit. The current audit, fix status, and release/deployment state are in `audit/AUDIT_REPORT_2026-12-18.md`. The 2026-12-18 fix pass fixed H1–H6 and M11; some "✅ FIXED" notes in this old file were inactive or incomplete. Release `v1.1.0` added the redesigned web settings UI; future work is listed in `docs/IMPROVEMENT_NOTES.md`.
 
 ---
 

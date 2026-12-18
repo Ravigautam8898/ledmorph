@@ -3,7 +3,21 @@
 - **Date:** 2026-12-18
 - **Scope:** Local copy `D:\LEDCLOCK` (pulled from Pi, 146 files, hash-matched) and live Pi `192.168.0.107:/home/pi/LEDCLOCK`.
 - **Pass type:** Initial audit was read-only; local fix pass applied on 2026-12-18.
-- **Deployment status:** Deployed to live Pi on 2026-12-18. Service unit installed in `/etc/systemd/system/`, service restarted, logs/API/WiFi scan verified, and the user confirmed the live clock display works. Old backup, old `Morphing_Clock` copy, old `/home/pi/venv` (25 MB), and empty `/home/pi/rgb_clock_project` removed from the Pi; `/home/pi/LEDCLOCK` is the only app copy. Fresh full backup saved on PC at `D:\LEDCLOCK_backup_2026-12-18.tar.gz`.
+- **Deployment status (initial fix pass):** Deployed to live Pi on 2026-12-18. Service unit installed in `/etc/systemd/system/`, service restarted, logs/API/WiFi scan verified, and the user confirmed the live clock display works. Old backup, old `Morphing_Clock` copy, old `/home/pi/venv` (25 MB), and empty `/home/pi/rgb_clock_project` removed from the Pi; `/home/pi/LEDCLOCK` is the only app copy. Fresh full backup saved on PC at `D:\LEDCLOCK_backup_2026-12-18.tar.gz`.
+- **Latest release:** `v1.1.0` (commit `265965f`) released and deployed on 2026-12-18. Future improvement ideas are recorded in `docs/IMPROVEMENT_NOTES.md` (notes only, not implemented).
+
+## Release v1.1.0 and Current Pi State (2026-12-18)
+
+| Item | State |
+|---|---|
+| Local commit and tag | Commit `265965f` (`Release v1.1.0: redesign web settings UI`), annotated tag `v1.1.0`, pushed to `origin` (`main` and tag). |
+| Release contents | Redesigned settings page (`templates/index.html`), shared dark responsive theme (`static/css/styles.css`), updated WiFi setup and hotspot landing pages (landing footer `Version 1.1.0`), updated `settings.js`/`events.js`, `local_preview.py` preview helper, and docs cleanup. |
+| Pi checkout | `/home/pi/LEDCLOCK` is a git checkout at tag `v1.1.0` on `main...origin/main`; clean working tree; `git pull --ff-only` reports `Already up to date.` |
+| Service | `ledclock.service` active (`running`), root MainPID `113634`, `SupplementaryGroups=i2c`; no service errors in `journalctl` since start. |
+| Live checks | From LAN: `/` 200 with new UI text; `/static/css/styles.css` 200 with new theme; `/api/health` 200 (`status: ok`); `/api/settings` 200 with 72 festival date keys. |
+| User data | Pi `config.json` hash `e800df67...af6` and `wifi_credentials.json` hash `d7392835...67c0` unchanged after checkout and service start; both mode `600 pi:pi`. |
+| Pi cleanup | Removed app `__pycache__`, pip cache, and apt cache; trimmed `/home/pi/LEDCLOCK/rpi-rgb-led-matrix` to `fonts/` only (runtime needs fonts). Disk use 4.9G / 15G (37%); app folder 50M. Normal runtime `__pycache__` folders reappear when the service runs. |
+| CPU baseline (snapshot) | About 83% of one CPU core average since service start, 54 MB RSS, 56.9°C; noted as an optimization target in `docs/IMPROVEMENT_NOTES.md`. |
 
 ## Fix Status (2026-12-18 fix pass)
 
@@ -35,6 +49,8 @@
 ---
 
 ## 1. Live Pi Status and Logs
+
+> This section is the initial audit snapshot from the start of the 2026-12-18 pass, before release `v1.1.0`. See "Release v1.1.0 and Current Pi State" above for the latest service state.
 
 ### Service state
 - `ledclock.service`: **active (running)** since Wed 2026-12-09 21:30:22 IST.
@@ -298,6 +314,11 @@ Still to do:
 - [ ] Optimize pixel-by-pixel `clear_rect` / `fill_rect` if CPU is still high (**M9** remaining).
 - [x] MIN-4 dead rotation types and MIN-5 BH1750 cleanup fixed locally.
 - [ ] MIN-3 same as M9 clear_rect.
+- [x] Released UI redesign as `v1.1.0` and pushed commit/tag to GitHub (2026-12-18).
+- [x] Updated the Pi with a git checkout at tag `v1.1.0`; verified live UI, API, config/secrets, and service health (PID `113634`).
+- [x] Cleaned Pi caches and slimmed the app matrix folder to fonts only; disk use is now 37%.
+- [x] Updated Markdown docs for `v1.1.0` and added `docs/IMPROVEMENT_NOTES.md` improvement backlog (notes only).
+- [ ] Implement selected findings from `docs/IMPROVEMENT_NOTES.md` in a later pass.
 - [x] Deploy local fixes to the Pi, reload the systemd unit, and rerun live checks.
 - [x] Deploy verified on 2026-12-18: service active as root (PID `112867`), `config.json` and `wifi_credentials.json` are `0600`, no I2C errors, API health 200, WiFi scan returns networks.
 - [x] User confirmed the live clock display works.
