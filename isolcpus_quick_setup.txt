@@ -1,0 +1,45 @@
+# Quick Setup: Add isolcpus=3 to /boot/cmdline.txt
+
+## One-liner command:
+```bash
+# For newer Raspberry Pi OS (check which location exists first):
+if [ -f "/boot/firmware/cmdline.txt" ]; then
+    sudo sed -i 's/quiet/isolcpus=3 quiet/' /boot/firmware/cmdline.txt
+else
+    sudo sed -i 's/quiet/isolcpus=3 quiet/' /boot/cmdline.txt
+fi
+```
+
+## Alternative (if quiet parameter doesn't exist):
+```bash
+# For newer Raspberry Pi OS:
+if [ -f "/boot/firmware/cmdline.txt" ]; then
+    sudo sed -i 's/$/ isolcpus=3/' /boot/firmware/cmdline.txt
+else
+    sudo sed -i 's/$/ isolcpus=3/' /boot/cmdline.txt
+fi
+```
+
+## Manual method:
+1. Check which file exists: `ls /boot/firmware/cmdline.txt /boot/cmdline.txt`
+2. Open the file: `sudo nano /boot/firmware/cmdline.txt` (or `/boot/cmdline.txt`)
+3. Add `isolcpus=3` before the `quiet` parameter (if it exists)
+4. Save and exit (Ctrl+X, then Y, then Enter)
+5. Reboot: `sudo reboot`
+
+## What this does:
+- Isolates CPU core 3 from the kernel scheduler
+- Dedicated core for display operations
+- Improves frame rate consistency
+- Reduces CPU interrupt latency
+
+## Expected benefits:
+- More consistent display performance
+- Better LED matrix refresh rates
+- Reduced flickering during animations
+- Improved responsiveness for morphing clock
+
+## Note:
+- CPU core 3 will be unavailable for other system tasks
+- Only affects performance for CPU-intensive operations
+- Safe to use on Raspberry Pi 4 or similar systems

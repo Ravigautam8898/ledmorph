@@ -1,0 +1,49 @@
+cd ~/LEDCLOCK
+source .venv/bin/activate
+python -m ledclock.main
+
+
+
+
+sudo /home/pi/LEDCLOCK/.venv/bin/python -m ledclock.main
+
+
+deactivate
+
+start service
+sudo systemctl status ledclock.service
+
+⏹ Stop the service
+sudo systemctl stop ledclock.service
+
+🔁 Restart the service
+sudo systemctl restart ledclock.service
+
+
+Check Status - go back Press (q)
+sudo systemctl status ledclock.service
+
+
+Just see last few log lines:
+sudo journalctl -u ledclock.service -n 50
+
+
+
+Method B: Update Service to Run as Root (Permanent)
+
+# 1. Copy updated service file
+sudo cp /home/pi/LEDCLOCK/ledclock.service /etc/systemd/system/
+
+# 2. Reload systemd
+sudo systemctl daemon-reload
+
+# 3. Restart the service
+sudo systemctl restart ledclock
+
+# 4. Check status
+sudo systemctl status ledclock
+
+# 5. View logs
+journalctl -u ledclock -f
+
+

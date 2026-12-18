@@ -1,0 +1,18 @@
+[Unit]
+Description=MORPH PIXEL CLOCK
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=3
+SupplementaryGroups=i2c
+WorkingDirectory=/home/pi/LEDCLOCK
+Environment=PATH=/home/pi/LEDCLOCK/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/home/pi/LEDCLOCK/.venv/bin/python -m ledclock.main
+
+# Health endpoint: GET http://127.0.0.1:5000/api/health
+
+[Install]
+WantedBy=multi-user.target

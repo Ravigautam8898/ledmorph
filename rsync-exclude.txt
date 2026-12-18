@@ -1,0 +1,7 @@
+.venv/
+rpi-rgb-led-matrix/
+__pycache__/
+*.pyc
+.git/
+.vscode/
+.qodo/

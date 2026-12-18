@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIXEL Clock Settings</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen">
+      <div class="welcome-content">
+        <h2>MORPH PIXEL CLOCK</h2>
+        <p>Loading Settings Page...</p>
+        <div class="loading-animation">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div id="main-content" class="container" style="display: none;">
+      <h1>MORPH PIXEL CLOCK Settings Page</h1>
+      
+      <form id="settings-form">
+        <!-- Time Settings Section -->
+        <div class="section">
+          <div class="section-title">Time Settings</div>
+          <div class="grid">
+            <div class="field">
+              <label>
+                <input type="checkbox" id="use_24h" />
+                24-hour format
+              </label>
+            </div>
+            <div class="field">
+              <label for="time_font">Time Font</label>
+              <div class="font-size-selector">
+                <select id="time_font">
+                  <!-- Morphing (special animated font) plus all physical fonts that can be used in the 17px TIME band -->
+                  <option value="morphing">Morphing (Animated)</option>
+                  <option value="9x18">Extra Large (9x18)</option>
+                  <option value="7x13">Large (7x13)</option>
+                  <option value="6x10">Medium (6x10)</option>
+                  <option value="5x8">Small (5x8)</option>
+                  <option value="4x6">Tiny (4x6)</option>
+                </select>
+                <select id="morph_stroke_width" style="display: none;">
+                  <option value="1">Thin (1px)</option>
+                  <option value="2">Medium (2px)</option>
+                  <option value="3">Bold (3px)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>
+                <input type="checkbox" id="show_seconds" />
+                Show seconds in time display
+              </label>
+            </div>
+                        <div class="field">
+              <label>
+                <input type="checkbox" id="time_ambient_mode" />
+                Ambient Color Mode
+              </label>
+              <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                ✨ Automatically change time color based on hour of day (vibrant, eye-catching colors)
+              </p>
+            </div>
+            <div class="field" id="time_color_field">
+              <label>Time Color</label>
+              <div class="color-picker">
+                <input type="color" id="time_color" value="#ffffff" />
+                <span id="time_color_preview" class="color-preview" style="background: #ffffff; color: #000;">Time</span>
+              </div>
+              <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                Used when Ambient Mode is OFF
+              </p>
+            </div>
+          </div>
+          
+          <!-- Beep Settings Subsection -->
+          <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,200,100,0.1); border-radius: 8px; border-left: 3px solid #ffc864;">
+            <h3 style="color: #ffc864; font-size: 1rem; margin-bottom: 0.75rem;">🔔 Beep Settings</h3>
+            <p style="color: var(--text); font-size: 0.85rem; margin-bottom: 1rem;">
+              Configure passive buzzer beeps for time notifications (GPIO 16)
+            </p>
+            <div class="grid">
+              <div class="field">
+                <label>
+                  <input type="checkbox" id="beep_enabled" />
+                  Enable Beeps
+                </label>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Master switch for all beep notifications
+                </p>
+              </div>
+              <div class="field">
+                <label>
+                  <input type="checkbox" id="beep_hourly" />
+                  Beep Every Hour
+                </label>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  High-pitched beep (2000Hz, 200ms)
+                </p>
+              </div>
+              <div class="field">
+                <label>
+                  <input type="checkbox" id="beep_minute" />
+                  Beep Every Minute
+                </label>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Medium-pitched beep (1000Hz, 100ms)
+                </p>
+              </div>
+              <div class="field">
+                <label>
+                  <input type="checkbox" id="beep_second" />
+                  Beep Every Second
+                </label>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Low-pitched beep (500Hz, 50ms)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Date Settings Section -->
+        <div class="section">
+          <div class="section-title">Date Settings</div>
+          <div class="grid">
+            <div class="field">
+              <label for="date_font">Date Font</label>
+              <div class="font-size-selector">
+                <select id="date_font">
+                  <!-- Only fonts that fit the 14px DATE band height are shown here -->
+                  <option value="7x13">Medium (7x13)</option>
+                  <option value="6x10">Small (6x10)</option>
+                  <option value="5x8">Tiny (5x8)</option>
+                  <option value="4x6">Micro (4x6)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="date_format">Date Format</label>
+              <select id="date_format">
+                <option value="%d-%m-%Y">DD-MM-YYYY (18-12-2024)</option>
+                <option value="%a %d %b %Y">Day DD Mon YYYY (Wed 18 Dec 2024)</option>
+                <option value="%A %d %B %Y">DayFull DD MonthFull YYYY (Wednesday 18 December 2024)</option>
+                <option value="%d %b %Y">DD Mon YYYY (18 Dec 2024)</option>
+                <option value="%d %B %Y">DD MonthFull YYYY (18 December 2024)</option>
+                <option value="%a %d %b %y">Day DD Mon YY (Wed 18 Dec 24)</option>
+                <option value="%d/%m/%Y">DD/MM/YYYY (18/12/2024)</option>
+                <option value="%m/%d/%Y">MM/DD/YYYY (12/18/2024)</option>
+                <option value="%Y-%m-%d">YYYY-MM-DD (2024-12-18)</option>
+                <option value="%b %d, %Y">Mon DD, YYYY (Dec 18, 2024)</option>
+                <option value="%B %d, %Y">MonthFull DD, YYYY (December 18, 2024)</option>
+                <option value="%a, %b %d">Day, Mon DD (Wed, Dec 18)</option>
+                <option value="%A, %B %d">DayFull, MonthFull DD (Wednesday, December 18)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Date Color</label>
+              <div class="color-picker">
+                <input type="color" id="date_color" value="#ffffff" />
+                <span id="date_color_preview" class="color-preview" style="background: #ffffff; color: #000;">Date</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Temperature, Humidity & Weather Settings Section -->
+        <div class="section">
+          <div class="section-title">Weather Settings</div>
+
+          <!-- Weather Header Toggle & Smart Weather Duration -->
+          <div style="margin-bottom: 1.0rem;">
+            <h3 style="color: var(--accent); font-size: 1rem; margin-bottom: 0.5rem;">☀️ Header Weather</h3>
+            <div class="grid">
+              <div class="field">
+                <label>
+                  <input type="checkbox" id="weather_enabled" />
+                  Show weather in header
+                </label>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Toggle ON to display weather data in the header. When OFF, no weather data will be fetched or displayed.
+                </p>
+              </div>
+              <div class="field" id="smart_weather_duration_field" style="display: none;">
+                <label for="smart_weather_duration">Smart Weather Duration (each)</label>
+                <select id="smart_weather_duration">
+                  <option value="5">5 seconds</option>
+                  <option value="10">10 seconds</option>
+                  <option value="15">15 seconds</option>
+                  <option value="30">30 seconds</option>
+                  <option value="60">1 minute</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Display Options (font/icon for header metrics) -->
+          <div style="margin-bottom: 1.0rem;">
+            <h3 style="color: var(--accent); font-size: 1rem; margin-bottom: 0.5rem;">🎨 Header Display Options</h3>
+            <div class="grid">
+              <div class="field">
+                <label for="temp_humidity_font">Smart Weather Font</label>
+                <div class="font-size-selector">
+                  <select id="temp_humidity_font">
+                    <option value="6x10">Medium (6x10)</option>
+                    <option value="5x8">Small (5x8)</option>
+                    <option value="4x6">Tiny (4x6)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="temperature_unit">Temperature Unit</label>
+                <select id="temperature_unit">
+                  <option value="C">Celsius (°C)</option>
+                  <option value="F">Fahrenheit (°F)</option>
+                </select>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Display unit for all temperature values
+                </p>
+              </div>
+              <div class="field">
+                <label>
+                  <input type="checkbox" id="show_temp_icon" />
+                  Show Icons (uncheck to show "Temp" / "Hum" labels)
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weather Service Settings -->
+          <div>
+            <h3 style="color: var(--accent); font-size: 1rem; margin-bottom: 0.5rem;">🌐 Weather Provider</h3>
+            
+            <!-- Service Selection & Interval -->
+            <div class="grid">
+              <div class="field">
+                <label for="weather_service">Weather Data Source</label>
+                <select id="weather_service">
+                  <option value="">-- Select Provider --</option>
+                  <option value="openweathermap">OpenWeatherMap API</option>
+                  <option value="local_sensor">Local I2C Sensor (Coming Soon)</option>
+                </select>
+                <p style="color: var(--accent); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Configure a provider to enable Smart Weather in the header.
+                </p>
+              </div>
+              <div class="field">
+                <label for="weather_update_interval">Update Interval</label>
+                <input type="range" id="weather_update_interval" min="1" max="60" value="10" />
+                <span id="weather_update_interval-value">10 minutes</span>
+              </div>
+            </div>
+            
+            <!-- OpenWeatherMap Settings -->
+            <div id="openweathermap_settings" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+              <h4 style="color: var(--accent); font-size: 0.95rem; margin-bottom: 0.75rem;">OpenWeatherMap Configuration</h4>
+              <div class="grid">
+                <div class="field">
+                  <label for="weather_api_key">API Key</label>
+                  <input type="password" id="weather_api_key" placeholder="Enter your OpenWeatherMap API key" />
+                  <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                    Get a free API key from <a href="https://openweathermap.org/api" target="_blank" style="color: var(--accent);">openweathermap.org</a>
+                  </p>
+                </div>
+                <div class="field">
+                  <label for="weather_latitude">Latitude</label>
+                  <input type="number" id="weather_latitude" step="0.000001" value="19.039583" placeholder="19.039583" />
+                </div>
+                <div class="field">
+                  <label for="weather_longitude">Longitude</label>
+                  <input type="number" id="weather_longitude" step="0.000001" value="73.185222" placeholder="73.185222" />
+                </div>
+                <div class="field">
+                  <button type="button" id="get_location_btn" class="location-btn">
+                    📍 Get My Location (GPS)
+                  </button>
+                  <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                    Click to auto-fill latitude & longitude from your device's GPS.
+                  </p>
+                </div>
+                <div class="field">
+                  <label for="weather_units">Temperature Units</label>
+                  <select id="weather_units">
+                    <option value="metric">Metric (°C)</option>
+                    <option value="imperial">Imperial (°F)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Current Weather Display & Status -->
+            <div id="current_weather_display" style="margin-top: 1rem; padding: 1rem; background: rgba(0,255,100,0.1); border-radius: 8px; border: 1px solid rgba(0,255,100,0.3);">
+              <h4 style="color: var(--accent); font-size: 0.95rem; margin-bottom: 0.75rem;">📊 Current Weather Data</h4>
+              <div class="grid">
+                <div class="field">
+                  <strong>Temperature:</strong> <span id="current_temp">--</span>
+                </div>
+                <div class="field">
+                  <strong>Humidity:</strong> <span id="current_humidity">--</span>
+                </div>
+                <div class="field">
+                  <strong>Condition:</strong> <span id="current_condition">--</span>
+                </div>
+                <div class="field">
+                  <strong>Last Updated:</strong> <span id="last_weather_update">Never</span>
+                </div>
+              </div>
+              <button type="button" id="refresh_weather_btn" style="margin-top: 0.75rem;">🔄 Refresh Weather Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Event Settings Section -->
+        <div class="section">
+          <div class="section-title">Event Settings</div>
+          <p style="color: var(--text); font-size: 0.9rem; margin-bottom: 1rem;">
+            Add calendar events and special occasions that will be displayed as personalized notifications.
+          </p>
+
+          <!-- Event Display Toggles -->
+          <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(100,200,255,0.1); border-radius: 8px; border-left: 3px solid var(--accent);">
+            <h4 style="color: var(--accent); font-size: 0.95rem; margin-bottom: 0.75rem;">🔔 Event Display Options</h4>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="show_regular_events" checked style="width: 18px; height: 18px; cursor: pointer;">
+                <span style="color: var(--text); font-size: 0.9rem;">Show Regular Events</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="show_special_events" checked style="width: 18px; height: 18px; cursor: pointer;">
+                <span style="color: var(--text); font-size: 0.9rem;">Show Special Events (Birthdays & Anniversaries)</span>
+              </label>
+            </div>
+            <p style="color: var(--text); font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7;">
+              💡 Uncheck to hide event types from displaying on the clock
+            </p>
+          </div>
+          
+          <!-- Regular Events -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent); font-size: 1.1rem; margin-bottom: 0.75rem;">📅 Regular Events</h3>
+            <p style="color: var(--text); font-size: 0.85rem; margin-bottom: 1rem;">
+              Holidays, festivals, and general events (e.g., "Today is Diwali" → "Happy Diwali")
+            </p>
+            
+            <!-- Add Regular Event Form -->
+            <div style="margin-bottom: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+              <h4 style="color: var(--accent); font-size: 0.95rem; margin-bottom: 0.75rem;">➕ Add Regular Event</h4>
+              <div class="grid">
+                <div class="field">
+                  <label for="regular_event_date">Event Date</label>
+                  <input type="text" id="regular_event_date" placeholder="DD-MM or YYYY-MM-DD" />
+                  <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                    DD-MM for annual (e.g., 25-12 for Christmas) or YYYY-MM-DD for specific year
+                  </p>
+                </div>
+                <div class="field">
+                  <label for="regular_event_name">Event Name</label>
+                  <input type="text" id="regular_event_name" placeholder="e.g., Diwali, Christmas, Gandhi Jayanti" />
+                </div>
+              </div>
+              <button type="button" id="add_regular_event_btn" style="margin-top: 0.5rem;">➕ Add Event</button>
+              <p id="regular_event_status" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
+            </div>
+            
+            <!-- Regular Event List -->
+            <div id="regular_event_list" style="max-height: 300px; overflow-y: auto;">
+              <!-- Regular events will be populated here -->
+            </div>
+          </div>
+          
+          <!-- Special Events (Birthdays & Anniversaries) -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent); font-size: 1.1rem; margin-bottom: 0.75rem;">🎂 Special Events (Birthdays & Anniversaries)</h3>
+            <p style="color: var(--text); font-size: 0.85rem; margin-bottom: 1rem;">
+              Personal celebrations with names (e.g., "Today is Rahul's Birthday" → "Happy Birthday Rahul")
+            </p>
+            
+            <!-- Add Special Event Form -->
+            <div style="margin-bottom: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+              <h4 style="color: var(--accent); font-size: 0.95rem; margin-bottom: 0.75rem;">➕ Add Special Event</h4>
+              <div class="grid">
+                <div class="field">
+                  <label for="special_event_date">Event Date</label>
+                  <input type="text" id="special_event_date" placeholder="DD-MM or YYYY-MM-DD" />
+                </div>
+                <div class="field">
+                  <label for="special_event_type">Event Type</label>
+                  <select id="special_event_type">
+                    <option value="birthday">Birthday</option>
+                    <option value="anniversary">Anniversary</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="special_event_name">Name(s)</label>
+                  <input type="text" id="special_event_name" placeholder="e.g., Rahul or Ravi and Jyoti" />
+                  <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                    For anniversaries, use "Name1 and Name2"
+                  </p>
+                </div>
+              </div>
+              <button type="button" id="add_special_event_btn" style="margin-top: 0.5rem;">➕ Add Special Event</button>
+              <p id="special_event_status" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
+            </div>
+            
+            <!-- Special Event List -->
+            <div id="special_event_list" style="max-height: 300px; overflow-y: auto;">
+              <!-- Special events will be populated here -->
+            </div>
+          </div>
+          
+          <!-- Import/Export CSV -->
+          <div style="padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+            <h3 style="color: var(--accent); font-size: 1rem; margin-bottom: 0.75rem;">📥 Import/Export Events (CSV)</h3>
+            <div class="field">
+              <label for="festivals_csv">CSV Format: Date,Event Name (one per line)</label>
+              <textarea id="festivals_csv" rows="8" placeholder="01-14,Makar Sankranti&#10;2025-01-26,Republic Day&#10;25-12,Christmas&#10;..."></textarea>
+              <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                Format: DD-MM-YYYY,Event Name or YYYY-MM-DD,Event Name (one event per line)
+              </p>
+            </div>
+            <div style="margin-top: 0.75rem;">
+              <button type="button" id="import_csv_btn">📥 Import from CSV</button>
+              <button type="button" id="export_csv_btn" style="margin-left: 0.5rem;">📤 Export to CSV</button>
+            </div>
+            <p id="csv_status" style="margin-top: 0.5rem; font-size: 0.9rem;"></p>
+          </div>
+        </div>
+
+        <!-- Display Settings Section -->
+        <div class="section">
+          <div class="section-title">Display Settings</div>
+          
+          <!-- Brightness Settings -->
+          <div style="margin-bottom: 1.5rem;">
+            <h3 style="color: var(--accent); font-size: 1rem; margin-bottom: 0.75rem;">💡 Brightness Control</h3>
+            <div class="grid">
+              <div class="field">
+                <label>
+                  <input type="checkbox" id="auto_brightness" />
+                  Auto-Brightness (BH1750 Light Sensor)
+                </label>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  ✨ Automatically adjusts brightness based on ambient light
+                </p>
+              </div>
+              <div class="field">
+                <label for="brightness">Manual Brightness</label>
+                <input type="range" id="brightness" min="1" max="100" />
+                <span id="brightness-value"></span>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Used when auto-brightness is disabled
+                </p>
+              </div>
+              <div class="field">
+                <label for="auto_brightness_min">Auto-Brightness Minimum</label>
+                <input type="range" id="auto_brightness_min" min="1" max="50" disabled />
+                <span id="auto_brightness_min-value"></span>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Minimum brightness in dark rooms
+                </p>
+              </div>
+              <div class="field">
+                <label for="auto_brightness_max">Auto-Brightness Maximum</label>
+                <input type="range" id="auto_brightness_max" min="50" max="100" disabled />
+                <span id="auto_brightness_max-value"></span>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Maximum brightness in bright rooms
+                </p>
+              </div>
+              <div class="field">
+                <label for="auto_brightness_comfort_gain">Auto-Brightness Sensitivity</label>
+                <input type="range" id="auto_brightness_comfort_gain" min="0.5" max="2.0" step="0.05" disabled />
+                <span id="auto_brightness_comfort_gain-value"></span>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Higher = brighter for the same lux (default 1.0).
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Other Display Settings -->
+          <div>
+            <h3 style="color: var(--accent); font-size: 1rem; margin-bottom: 0.75rem;">⚙️ Other Settings</h3>
+            <div class="grid">
+              <div class="field">
+                <label for="global_scroll_speed">Global scroll speed</label>
+                <input type="range" id="global_scroll_speed" min="0" max="5" step="0.1" />
+                <span id="global_scroll_speed-value"></span>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Controls scrolling speed for date, notifications, and header text.
+                </p>
+              </div>
+              <div class="field">
+                <label for="space_width_adjust">Space width adjust</label>
+                <input type="range" id="space_width_adjust" min="-5" max="5" />
+                <span id="space_width_adjust-value"></span>
+              </div>
+              <div class="field">
+                <label for="notif_dim_percent">Notification dimming (relative to time)</label>
+                <input type="range" id="notif_dim_percent" min="0" max="30" step="1" />
+                <span id="notif_dim_percent-value"></span>
+                <p style="color: var(--text); font-size: 0.85rem; margin: 0.5rem 0 0 0;">
+                  Notifications are drawn this many percent dimmer than the main time text.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button type="submit">Save Settings</button>
+          <button type="button" id="reset-defaults">Reset to Defaults</button>
+          <button type="button" id="restart-clock">Restart Clock</button>
+        </div>
+      </form>
+      
+      <p id="status"></p>
+    </div>
+    
+    <script src="/static/js/events.js"></script>
+    <script src="/static/js/settings.js"></script>
+  </body>
+</html>

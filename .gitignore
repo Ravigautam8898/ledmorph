@@ -1,0 +1,21 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local config, credentials, and runtime caches (do not publish)
+/config.json
+/config.json.bak
+/ledclock/secrets/
+*.log
+
+# Local build and editor files
+rpi-rgb-led-matrix/
+.vscode/
+.qodo/
+.DS_Store
+Thumbs.db
